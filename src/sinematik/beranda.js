@@ -7,7 +7,7 @@ import { siapkanKlise } from './klise.js';
 import { BIDANG, NAMA, matriksNama } from './lintasan.js';
 import { siapkanPembuka } from './pembuka.js';
 import { siapkanPengaturan } from './pengaturan.js';
-import { bunyi, siapkanSuara } from './suara.js';
+import { alam, bunyi, siapkanSuara } from './suara.js';
 import { unduhAwal } from './unduhan.js';
 import { ADEGAN } from './urutan.js';
 
@@ -105,6 +105,7 @@ export function mulai() {
       const t = tl.time(), [nama, u] = adeganDi(t), ada = !!dunia?.ke(nama, u); // selama bendanya belum ada, gambar terakhir ditahan
       if (ada && !tampil) { tampil = true; kanvas.classList.add('siap'); }
       if (!ada) return;
+      alam(!lampu && nama === 'malam' ? 'air' : cari(nama).alam(u), aturan.alam);
       panggung.classList.toggle('gelap', !lampu && nama === 'malam');
       if (!lampu && scrollY > tl.scrollTrigger.end + 0.3 * layar) aturLampu(true); // buku tamu melanjutkan meja yang terang
       if ((t > naik + 1 && t < naik + tinggiLembar) || scrollY > tl.scrollTrigger.end + layar) return; // tertutup kertas, atau sudah di buku tamu

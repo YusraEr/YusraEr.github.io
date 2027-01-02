@@ -70,7 +70,7 @@ const id = {
     tentang: "Tentang saya",
     kontak: ["Ada yang aneh di datamu?", "Atau poster yang terasa kurang, tetapi entah apanya. Kirim saja, saya ambil kaca pembesar dulu."],
     titik: ["Datanya selesai.", "Titiknya sayang dibuang."],
-    pengaturan: { judul: "Pengaturan", blur: "Blur tepi", redup: "Tepi meredup", kedip: "Mata berkedip", kursor: "Ikuti kursor", kualitas: ["Kualitas gambar", "Otomatis", "Selalu tajam", "Hemat daya"], suara: "Efek suara", reset: "Kembalikan ke awal" },
+    pengaturan: { judul: "Pengaturan", blur: "Blur tepi", redup: "Tepi meredup", kedip: "Mata berkedip", kursor: "Ikuti kursor", kualitas: ["Kualitas gambar", "Otomatis", "Selalu tajam", "Hemat daya"], suara: "Suara", alam: "Suara alam", reset: "Kembalikan ke awal" },
     lampu: ["Matikan lampunya", "Nyalakan lagi"],
     gelap: ["Ketemu kamar gelapnya.", "Di sini tidak ada karya, cuma orangnya. Tunggu sebentar, fotonya sedang dicuci. Talinya bisa digeser ke samping.", "semua foto"],
     giliran: {
@@ -164,7 +164,7 @@ const en: typeof id = {
     tentang: "About me",
     kontak: ["Something odd in your data?", "Or a poster that feels off and nobody knows why. Send it over, I’ll get the magnifying glass."],
     titik: ["Done with the data.", "Shame to waste the dots."],
-    pengaturan: { judul: "Settings", blur: "Edge blur", redup: "Dim edges", kedip: "Blinking eyes", kursor: "Follow cursor", kualitas: ["Image quality", "Automatic", "Always sharp", "Save power"], suara: "Sound effects", reset: "Reset" },
+    pengaturan: { judul: "Settings", blur: "Edge blur", redup: "Dim edges", kedip: "Blinking eyes", kursor: "Follow cursor", kualitas: ["Image quality", "Automatic", "Always sharp", "Save power"], suara: "Sound", alam: "Nature sounds", reset: "Reset" },
     lampu: ["Turn off the lamp", "Turn it back on"],
     gelap: ["You found the darkroom.", "No work in here, just the person. Give it a moment, the photos are still developing. You can pull the line sideways.", "all photos"],
     giliran: {

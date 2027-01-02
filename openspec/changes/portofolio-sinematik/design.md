@@ -16,7 +16,7 @@ Motivasi ada di `proposal.md`. Batasan yang membentuk pendekatan:
 - Satu sumber adegan untuk desktop, ponsel, dan gambar diam.
 
 **Non-Goals:**
-- Suara yang menyala sendiri.
+- Musik dengan alat musik. Suara alam dan efek suara menyala secara bawaan (permintaan Yusra 2027-01-03) dan bisa dimatikan di pengaturan.
 
 ## Decisions
 

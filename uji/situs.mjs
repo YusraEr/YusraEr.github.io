@@ -455,16 +455,35 @@ test('pindah halaman selalu beranimasi, gambar karya ikut terbang, dan gerak min
   }
 });
 
-test('suara: diam sampai dinyalakan, tidak mengunduh apa pun, dan pilihannya diingat', async () => {
+test('suara: nyala sejak awal, tidak mengunduh apa pun, dan pilihan mematikannya diingat', async () => {
   const { h, k } = await beranda({ reducedMotion: 'reduce' });
   await h.addInitScript(() => { window.konteks = 0; window.AudioContext = class extends AudioContext { constructor() { super(); window.konteks++; } }; });
   const unduh = []; h.on('request', (r) => { if (/\.(mp3|ogg|wav|m4a|webm)/.test(r.url())) unduh.push(r.url()); });
   await h.goto(asal);
   const tombol = h.locator('.suara'), nyala = () => tombol.getAttribute('aria-pressed');
-  await h.mouse.click(300, 300); assert.equal(await nyala(), 'false'); assert.equal(await h.evaluate(() => window.konteks), 0);
+  assert.equal(await nyala(), 'true'); assert.equal(await h.evaluate(() => window.konteks), 0, 'belum ada suara sebelum sentuhan pertama');
+  await h.mouse.click(300, 300); assert.equal(await h.evaluate(() => window.konteks), 1);
   const buka = () => h.getByRole('button', { name: 'Pengaturan' }).click(); await buka();
-  await tombol.click(); assert.equal(await nyala(), 'true'); assert.equal(await h.evaluate(() => window.konteks), 1);
-  await h.reload(); await buka(); assert.equal(await nyala(), 'true'); assert.deepEqual(unduh, []);
+  await tombol.click(); assert.equal(await nyala(), 'false');
+  await h.reload(); await buka(); assert.equal(await nyala(), 'false'); await h.mouse.click(300, 300); assert.equal(await h.evaluate(() => window.konteks), 0, 'tetap diam setelah dimatikan');
+  await buka(); await h.locator('.pengaturan').evaluate((f) => f.reset()); assert.equal(await nyala(), 'true', 'kembali ke bawaan'); assert.deepEqual(unduh, []);
+  await k.close();
+});
+
+test('suara alam: baru diunduh setelah sentuhan pertama, berganti menurut adegan, dan bisa dimatikan', async () => {
+  const { h, k } = await beranda();
+  await h.addInitScript(() => { const asli = AudioBufferSourceNode.prototype.start; window.putaran = []; AudioBufferSourceNode.prototype.start = function (...a) { if (this.loopEnd) window.putaran.push([this.loopEnd, this.buffer.duration]); return asli.apply(this, a); }; });
+  const unduh = []; h.on('request', (r) => { const m = /suara\/(\w+)\.mp3/.exec(r.url()); if (m) unduh.push(m[1]); });
+  await h.goto(asal); await h.waitForSelector('canvas.siap', { state: 'attached' }); await h.waitForTimeout(600); assert.deepEqual(unduh, []);
+  const sampai = async (n) => { for (let i = 0; i < 60 && !unduh.includes(n); i++) await h.waitForTimeout(100); assert.ok(unduh.includes(n), `${n}: ${unduh}`); };
+  await h.keyboard.press('Shift'); await sampai('burung');
+  await h.evaluate(() => scrollTo({ top: document.querySelector('.cerita').offsetHeight - innerHeight, behavior: 'instant' })); await sampai('jangkrik');
+  await h.waitForTimeout(1500); await h.locator('.saklar').click(); await sampai('air'); await h.waitForTimeout(800);
+  assert.deepEqual(unduh, ['burung', 'jangkrik', 'air']);
+  for (const [akhir, panjang] of await h.evaluate(() => window.putaran)) assert.ok(akhir < panjang, `putaran ${akhir} melewati ujung berkas ${panjang}`);
+  assert.equal(await h.evaluate(() => window.putaran.length), 3);
+  await h.evaluate(() => { const g = document.querySelector('.pengaturan [name=alam]'); g.value = 0; g.dispatchEvent(new Event('input', { bubbles: true })); }); await h.waitForTimeout(300);
+  await h.reload(); await h.waitForSelector('canvas.siap', { state: 'attached' }); unduh.length = 0; await h.keyboard.press('Shift'); await h.waitForTimeout(1000); assert.deepEqual(unduh, [], 'nol persen: tidak mengunduh apa pun');
   await k.close();
 });
 

@@ -103,7 +103,11 @@ Adegan beranda yang memiliki pengaturan fokus SHALL menampilkan pusat perhatiann
 - **THEN** efeknya sudah hilang sebelum sambungan gambar meja terlihat
 
 ### Requirement: Pengunjung mengatur efeknya
-Navigasi beranda SHALL memiliki ikon pengaturan yang membuka panel berisi kekuatan blur, tepi meredup, mata berkedip, gerak mengikuti kursor, kualitas gambar, dan efek suara. Semua efek gambar SHALL aktif secara bawaan, perubahan SHALL langsung berlaku dan diingat, dan SHALL dapat dikembalikan ke awal. Pada gerak minimal hanya efek suara yang ditawarkan.
+Navigasi beranda SHALL memiliki ikon pengaturan yang membuka panel berisi kekuatan blur, tepi meredup, mata berkedip, gerak mengikuti kursor, kualitas gambar, suara, dan kekuatan suara alam. Semua efek, termasuk efek suara, SHALL aktif secara bawaan; suara baru terdengar setelah klik, ketukan, atau tombol pertama, perubahan SHALL langsung berlaku dan diingat, dan SHALL dapat dikembalikan ke awal. Pada gerak minimal hanya efek suara yang ditawarkan.
+
+#### Scenario: Suara alam mengikuti cerita
+- **WHEN** pengunjung sudah mengetuk sekali dan menggulir cerita
+- **THEN** terdengar rekaman burung di adegan sore, jangkrik sejak lampu menyala, dan air di kamar gelap, tanpa alat musik; pergantiannya larut perlahan dan diam saat tab disembunyikan
 
 #### Scenario: Mematikan kedipan
 - **WHEN** pengunjung mematikan "Mata berkedip"

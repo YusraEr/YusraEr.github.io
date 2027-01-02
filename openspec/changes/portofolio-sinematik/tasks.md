@@ -86,6 +86,8 @@
 - [x] 4b.26 Kembalikan reaksi kertas (miring, terangkat) dan kedalaman yang mengikuti kursor pada foto di halaman; yang dicabut hanya kursor kaca pembesar (koreksi Yusra 2027-01-03)
 - [x] 4b.27 Beri jarak antara papan karya desain dan tombol saringan; dijaga uji otomatis
 - [x] 4b.28 Rincian karya memakai dua kolom di layar lebar (judul di kiri, bacaan di kanan) dan gambar selebar halaman, supaya sisi kanan tidak kosong (permintaan Yusra 2027-01-03); dijaga uji otomatis
+- [x] 4b.29 Efek suara nyala secara bawaan (permintaan Yusra 2027-01-03, menggantikan bawaan mati di 4b.7 dan 4b.25); pilihan mematikannya diingat, dijaga uji otomatis
+- [x] 4b.30 Suara alam sebagai musik latar, tanpa alat musik (permintaan Yusra 2027-01-03): burung di sore, jangkrik di malam, air di kamar gelap; rekaman domain publik National Park Service, diunduh setelah sentuhan pertama, kekuatannya di pengaturan
 - [x] 4b.22 Yusra menyetujui hasil akhir efek fokus sebelum diterbitkan ke main
 - [x] 4b.25 Ikon pengaturan di navigasi beranda: kekuatan blur, tepi meredup, kedip, ikuti kursor, kualitas gambar, suara; semuanya aktif bawaan kecuali suara (permintaan Yusra 2027-01-03)
 - [x] 4b.24 Kamar gelap: tambah foto contoh dan tali yang bisa ditarik ke samping (permintaan Yusra 2027-01-03); verifikasi dengan tetikus dan sentuhan

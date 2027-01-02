@@ -18,7 +18,8 @@ export function Pengaturan({ bahasa }: { bahasa: Bahasa }) {
         <Baris nama={t.kedip}><input type="checkbox" role="switch" name="kedip" defaultChecked /></Baris>
         <Baris nama={t.kursor}><input type="checkbox" role="switch" name="kursor" defaultChecked /></Baris>
         <Baris nama={t.kualitas[0]}><select name="kualitas" defaultValue="otomatis"><option value="otomatis">{t.kualitas[1]}</option><option value="tajam">{t.kualitas[2]}</option><option value="hemat">{t.kualitas[3]}</option></select></Baris>
-        <Baris nama={t.suara} tigaD={false}><button type="button" className="suara" aria-pressed="false" aria-label={t.suara} /></Baris>
+        <Baris nama={t.suara} tigaD={false}><button type="button" className="suara" aria-pressed="true" aria-label={t.suara} /></Baris>
+        <Baris nama={t.alam}><input type="range" name="alam" min="0" max="100" step="5" defaultValue="50" /></Baris>
         <button type="reset" className="tiga-d">{t.reset}</button>
       </form>
     </>

@@ -81,7 +81,7 @@ Animasi perpindahan antarhalaman ada di `src/halaman/pindah-skrip.js`, gayanya d
 
 ## Lisensi pihak ketiga
 
-Huruf Schibsted Grotesk, Architects Daughter, dan Amiri: SIL Open Font License. Model dan tekstur 3D: Poly Haven, CC0. Kaca pembesar dan kipas warna dibuat dengan Sculta.
+Huruf Schibsted Grotesk, Architects Daughter, dan Amiri: SIL Open Font License. Model dan tekstur 3D: Poly Haven, CC0. Suara alam di `public/suara/`: National Park Service, domain publik, dibuat ulang dengan `python3 render/suara-alam.py`. Kaca pembesar dan kipas warna dibuat dengan Sculta.
 
 ## Buku tamu
 

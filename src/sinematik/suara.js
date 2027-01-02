@@ -1,4 +1,5 @@
-// Efek suara yang dibuat di peramban dari nada dan derau pendek, jadi tidak ada berkas yang diunduh. Mati sampai pengunjung menyalakannya.
+// Efek suara dibuat di peramban dari nada dan derau pendek; suara alamnya rekaman di public/suara (render/suara-alam.py), diunduh saat pertama dibutuhkan.
+// Bawaannya nyala; terdengar sejak klik, ketukan, atau tombol pertama.
 const SIMPAN = 'suara';
 let k = null, keluar, derau, nyala = false;
 
@@ -32,15 +33,36 @@ const BUNYI = {
 /** kuat 0 sampai 1. Diam bila suaranya mati. */
 export function bunyi(nama, kuat = 1) { if (nyala && k?.state === 'running') BUNYI[nama](kuat); }
 
+// lama satu putaran dalam detik, harus sama dengan render/suara-alam.py
+const ALAM = { burung: 48, jangkrik: 17, air: 12 }, BANTAL = 0.25, lapis = {};
+let latar = '';
+async function muatAlam(nama) {
+  const g = (lapis[nama] = new GainNode(k, { gain: 0 }));
+  try {
+    const buffer = await k.decodeAudioData(await (await fetch(`/suara/${nama}.mp3`)).arrayBuffer());
+    const s = new AudioBufferSourceNode(k, { buffer, loop: true, loopStart: BANTAL, loopEnd: BANTAL + ALAM[nama] });
+    s.connect(g).connect(keluar); s.start(0, BANTAL);
+  } catch { /* tanpa suara alam, ceritanya tetap jalan */ }
+}
+/** Suara alam yang seharusnya terdengar sekarang, dipanggil tiap gambar; pergantiannya larut perlahan. kuat 0 = diam. */
+export function alam(nama, kuat) {
+  if (!nyala || k?.state !== 'running' || latar === nama + kuat) return;
+  latar = nama + kuat;
+  if (kuat && !lapis[nama]) muatAlam(nama);
+  for (const n in lapis) lapis[n].gain.setTargetAtTime(n === nama ? kuat : 0, k.currentTime, 1.2);
+}
+
 /** Tombol nyala-mati; pilihannya diingat. Peramban baru mengizinkan suara setelah sentuhan pertama. */
 export function siapkanSuara(tombol, { signal }) {
   const atur = (x) => {
-    nyala = x; tombol.ariaPressed = String(x);
-    try { if (x) localStorage[SIMPAN] = '1'; else delete localStorage[SIMPAN]; } catch { /* penyimpanan diblokir: berlaku untuk kunjungan ini saja */ }
+    nyala = x; tombol.ariaPressed = String(x); if (!x) k?.suspend();
+    try { localStorage[SIMPAN] = x ? '1' : '0'; } catch { /* penyimpanan diblokir: berlaku untuk kunjungan ini saja */ }
   };
   const bangun = () => { if (!nyala) return; siapkan(); if (k.state !== 'running') k.resume(); };
-  let awal = false; try { awal = !!localStorage[SIMPAN]; } catch { /* lihat di atas */ }
+  let awal = true; try { awal = localStorage[SIMPAN] !== '0'; } catch { /* lihat di atas */ }
   atur(awal); tombol.hidden = false;
   tombol.addEventListener('click', async () => { atur(!nyala); if (!nyala) return; siapkan(); await k.resume(); bunyi('saklar'); }, { signal });
-  for (const n of ['pointerdown', 'keydown']) addEventListener(n, bangun, { signal, passive: true });
+  tombol.form?.addEventListener('reset', () => atur(true), { signal });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) k?.suspend(); else if (k) bangun(); }, { signal });
+  for (const n of ['pointerdown', 'pointerup', 'keydown']) /* layar sentuh baru mengizinkan suara saat jari diangkat */ addEventListener(n, bangun, { signal, passive: true });
 }
