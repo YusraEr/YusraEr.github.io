@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { siapkanKlise } from './klise.js';
 import { BIDANG, NAMA, matriksNama } from './lintasan.js';
 import { siapkanPembuka } from './pembuka.js';
+import { unduhAwal } from './unduhan.js';
 import { bunyi, siapkanSuara } from './suara.js';
 import { ADEGAN } from './urutan.js';
 
@@ -93,6 +94,7 @@ export function mulai() {
     // gambar di lembar kertas dan pita klise ikut ditunggu layar pembuka, supaya tidak ada yang baru muncul saat digulir
     const gambarLembar = Promise.all([...lembar.querySelectorAll('img[src]')].map((im) => { im.loading = 'eager'; return im.decode().catch(() => {}); }).concat([...document.querySelectorAll('.klise li')].map((li) => Object.assign(new Image(), { src: li.dataset.src }).decode().catch(() => {}))));
     function muat() {
+      unduhAwal();
       import('./dunia').then(({ buatDunia }) => buatDunia(kanvas, { foto, tegak: conditions.tegak, awal: adeganDi(tl.time())[0], saatMuat: (p) => (p < 1 ? pembuka.maju(p) : Promise.all([gambarLembar, document.fonts.ready]).then(() => pembuka.maju(1))), saatGagal: gagal, saatPantul: (kuat) => bunyi('pantul', kuat) })).then((x) => {
         if (batal.signal.aborted) return x.hancurkan();
         dunia = window.uji.dunia = x;

@@ -5,6 +5,7 @@ import { mix, pass, vec4 } from 'three/tsl';
 import { ao } from 'three/examples/jsm/tsl/display/GTAONode.js';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { GELAP, NAMA, halus, sudutPandang } from '../lintasan.js';
+import { ambil } from '../unduhan.js';
 import { ADEGAN } from '../urutan.js';
 import * as data from '../adegan/data.js';
 import * as desain from '../adegan/desain.js';
@@ -34,7 +35,7 @@ export async function buatDunia(kanvas, { tegak, awal = ADEGAN[0].nama, saatMuat
 
   const kam = new THREE.PerspectiveCamera(sudutPandang(tegak), 1, 0.1, 160), usikDaftar = { meja: [], ruang: [] };
   kam.layers.enable(LAPIS_LUP);
-  const [langit, kayu] = await Promise.all([new HDRLoader().loadAsync(`${ASET}/ruang.hdr`), permukaan('meja'), ...['800 20px', '650 20px', '500 20px'].map((f) => document.fonts.load(`${f} ${HURUF}`)), document.fonts.load(`20px ${TANGAN}`)]);
+  const [langit, kayu] = await Promise.all([ambil(`${ASET}/ruang.hdr`).then((u) => new HDRLoader().loadAsync(u)), permukaan('meja'), ...['800 20px', '650 20px', '500 20px'].map((f) => document.fonts.load(`${f} ${HURUF}`)), document.fonts.load(`20px ${TANGAN}`)]);
   langit.mapping = THREE.EquirectangularReflectionMapping;
   kuningan.envMap = langit; kuningan.envMapIntensity = 0.38; // tetap berkilau saat ruangannya gelap
   saatMuat?.(0.3);

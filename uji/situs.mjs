@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
+import { UNDUHAN } from '../src/sinematik/unduhan.js';
 
 const akar = join(import.meta.dirname, '..'), out = join(akar, 'out');
 const { chromium } = createRequire(join(akar, 'render/'))('playwright-core');
@@ -16,7 +17,7 @@ let server, peramban, asal;
 before(async () => {
   server = createServer((q, r) => {
     const f = berkas(decodeURIComponent(new URL(q.url, 'http://x').pathname)), ada = existsSync(f);
-    r.writeHead(ada ? 200 : 404, { 'content-type': tipe[(ada ? f : 'x.html').split('.').pop()] ?? 'text/plain' });
+    r.writeHead(ada ? 200 : 404, { 'content-type': tipe[(ada ? f : 'x.html').split('.').pop()] ?? 'text/plain', 'cache-control': 'max-age=600' }); // sama seperti GitHub Pages
     createReadStream(ada ? f : join(out, '404.html')).pipe(r);
   }).listen(0, '127.0.0.1');
   await new Promise((s) => server.once('listening', s));
@@ -186,7 +187,7 @@ test('maju lalu mundur menampilkan adegan dan teks yang sama', async () => {
       };
       setTimeout(cek, 200);
     }));
-    return h.evaluate(() => [window.uji.adeganDi(window.uji.saat()).map((x) => (x.toFixed ? +x.toFixed(2) : x)), [...document.querySelectorAll('.teks-adegan')].map((e) => getComputedStyle(e).opacity)]);
+    return h.evaluate(() => [window.uji.adeganDi(window.uji.saat()).map((x) => (x.toFixed ? +x.toFixed(2) : x)), [...document.querySelectorAll('.teks-adegan')].map((e) => (+getComputedStyle(e).opacity).toFixed(2))]);
   };
   const p = [0.1, 0.3, 0.45, 0.62, 0.8, 1], maju = [], mundur = [];
   for (const x of p) maju.push(await di(x));
@@ -211,6 +212,9 @@ test('layar pembuka baru terbuka setelah semua adegan siap, dan gulirnya terkunc
   const jumlah = (x) => x.reduce((n, [, b]) => n + b, 0) / 1e6, semua = jumlah(unduhan);
   console.log(`# sampai terbuka: ${semua.toFixed(2)} MB, benda 3D ${jumlah(dunia()).toFixed(2)} MB, kode ${jumlah(unduhan.filter(([u]) => /\.js$/.test(u))).toFixed(2)} MB`);
   assert.ok(semua <= 8, `${semua} MB`);
+  const dipakai = new Set(unduhan.map(([u]) => new URL(u, asal).pathname).filter((u) => /^\/(3d|images\/karya)\//.test(u)));
+  assert.deepEqual([...dipakai].filter((u) => !UNDUHAN.includes(u)), [], 'daftar di src/sinematik/unduhan.js kurang');
+  for (const u of UNDUHAN) assert.ok(existsSync(join(out, u)), `${u} tidak ada`);
   await k.close();
 });
 

@@ -1,13 +1,14 @@
 // Alat untuk menyusun adegan: tekstur, kertas, cetakan, dan benda. Satuan: 1 = 5 cm.
 import * as THREE from 'three/webgpu';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { ambil } from '../unduhan.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
 export const HURUF = 'Grotesk', TANGAN = 'Tangan', ASET = '/3d', LAPIS_LUP = 1; // lapisan kaca pembesar: tidak terlihat oleh kamera isi kacanya, tetapi tetap berbayang
 export const bahan = (o) => new THREE.MeshPhysicalMaterial(o);
 const GL = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), TL = new THREE.TextureLoader();
-export const muatModel = async (nama) => (await GL.loadAsync(`${ASET}/${nama}.glb`)).scene;
-export const muatGambar = async (url) => { const i = new Image(); i.src = url; await i.decode(); return i; };
+export const muatModel = async (nama) => (await GL.loadAsync(await ambil(`${ASET}/${nama}.glb`))).scene;
+export const muatGambar = async (url) => { const i = new Image(); i.src = await ambil(url); await i.decode(); return i; };
 
 // Kertas dilukis di canvas. Di ponsel canvasnya diperkecil supaya memorinya cukup; koordinat lukisannya tetap.
 let mutu = 1;
@@ -26,7 +27,7 @@ const tersimpan = {};
 /** Tekstur berulang dari public/3d; yang sama hanya dimuat sekali. */
 export const tekstur = (nama, warna) => (tersimpan[nama] ??= muatTekstur(nama, warna));
 async function muatTekstur(nama, warna) {
-  const t = await TL.loadAsync(`${ASET}/${nama}.webp`);
+  const t = await TL.loadAsync(await ambil(`${ASET}/${nama}.webp`));
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
   if (warna) t.colorSpace = THREE.SRGBColorSpace;
   return t;
