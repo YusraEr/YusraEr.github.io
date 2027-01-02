@@ -1,25 +1,13 @@
-import { getPosts } from "@/utils/utils";
-import { baseURL, routes as routesConfig } from "@/resources";
+import { semuaKarya } from "@/konten/karya";
+import { ALAMAT } from "@/konten/situs";
+import { semuaTulisan } from "@/konten/tulisan";
 
 export const dynamic = "force-static";
-
-export default async function sitemap() {
-  const blogs = getPosts(["src", "app", "blog", "posts"]).map((post) => ({
-    url: `${baseURL}/blog/${post.slug}`,
-    lastModified: post.metadata.publishedAt,
-  }));
-
-  const works = getPosts(["src", "app", "work", "projects"]).map((post) => ({
-    url: `${baseURL}/work/${post.slug}`,
-    lastModified: post.metadata.publishedAt,
-  }));
-
-  const activeRoutes = Object.keys(routesConfig).filter((route) => routesConfig[route as keyof typeof routesConfig]);
-
-  const routes = activeRoutes.map((route) => ({
-    url: `${baseURL}${route !== "/" ? route : ""}`,
-    lastModified: new Date().toISOString().split("T")[0],
-  }));
-
-  return [...routes, ...blogs, ...works];
+export default function sitemap() {
+  const dua = ["/", "/work/", "/about/", ...semuaKarya().map((k) => `/work/${k.slug}/`)];
+  return [
+    ...dua.flatMap((j) => [j, `/en${j}`].map((url) => ({ url: ALAMAT + url, alternates: { languages: { id: ALAMAT + j, en: `${ALAMAT}/en${j}` } } }))),
+    ...["/blog/", "/gallery/"].map((j) => ({ url: ALAMAT + j })),
+    ...semuaTulisan().map((t) => ({ url: `${ALAMAT}/blog/${t.slug}/`, lastModified: t.tanggal })),
+  ];
 }

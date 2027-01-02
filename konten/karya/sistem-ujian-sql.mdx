@@ -1,0 +1,80 @@
+---
+kategori: data
+tahun: "2026"
+urutan: 4
+judul:
+  id: "Sistem ujian SQL tanpa internet"
+  en: "An SQL exam system that needs no internet"
+catatan:
+  id: "internetnya memang sengaja tidak ada"
+  en: "no internet, on purpose"
+ringkasan:
+  id: "Satu laptop pengawas menjadi server. Mahasiswa mengerjakan soal SQL dari perangkat masing-masing lewat Wi-Fi lokal, dan jawabannya dinilai otomatis."
+  en: "One supervisor laptop becomes the server. Students answer SQL questions from their own devices over local Wi-Fi, and their answers are graded automatically."
+peran:
+  id: "Pengembang: aplikasi awal, sesi dan pengawasan ujian, ruang tunggu, diagram ERD, dan tampilan ponsel"
+  en: "Developer: the first version, exam sessions and monitoring, the waiting room, ERD diagrams and the mobile layout"
+tim:
+  - "Yusra Erlangga Putra"
+  - "Kevin Ardhana"
+gambar:
+  - src: "/images/karya/sistem-ujian-sql/01.webp"
+    id: "Lembar kerja peserta: soal, editor SQL, dan hasil penilaian, berisi data contoh"
+    en: "The student workspace with a question, the SQL editor and the graded result, with sample data"
+  - src: "/images/karya/sistem-ujian-sql/02.webp"
+    id: "Dashboard pengawas dengan skor dan catatan pindah tab, berisi data contoh"
+    en: "The supervisor dashboard with scores and a tab-switch warning, with sample data"
+  - src: "/images/karya/sistem-ujian-sql/03.webp"
+    id: "Lembar kerja peserta di ponsel, berisi data contoh"
+    en: "The student workspace on a phone, with sample data"
+---
+
+Ujian SQL di laboratorium punya dua kebutuhan yang berlawanan. Mahasiswa harus bisa menjalankan query sungguhan, tetapi internet sebaiknya tidak ikut masuk ruang ujian. Sistem ini berjalan dari satu laptop, dan semua peserta terhubung lewat jaringan lokal. Praktikum Basis Data memakainya untuk ujian harian, lalu untuk ujian akhir.
+
+## Yang dilihat peserta
+
+- Ruang tunggu sampai pengawas memulai ujian.
+- Editor SQL dengan pewarnaan kode, diagram ERD, dan tabel hasil.
+- Basis data contoh untuk dibaca, serta sandbox pribadi untuk perintah yang mengubah data.
+
+## Yang dilihat pengawas
+
+- Siapa yang sedang terhubung, berapa jawabannya, dan berapa skornya.
+- Catatan pindah tab dan percobaan masuk dengan NIM orang lain.
+- Jawaban dan log yang bisa diunduh sebagai CSV, atau satu berkas `.sql` per mahasiswa.
+
+Pindah tab dicatat sebagai peringatan. Artinya tetap diputuskan pengawas.
+
+## Pembagian kerja
+
+Saya membuat aplikasi yang dipakai untuk ujian harian: sesi ujian, pencatatan kecurangan, dashboard, ruang tunggu, diagram ERD, dan tampilan ponsel. Menjelang ujian akhir, Kevin Ardhana menyesuaikannya dengan mesin penilai otomatis, sandbox pribadi tiap peserta, serta keamanan dan pengujian yang lebih ketat.
+
+## Di balik layar
+
+Servernya FastAPI. SQLite menyimpan sesi dan nilai, sedangkan query peserta berjalan di PostgreSQL dengan hak akses terbatas. Semua nama, soal, dan skor pada gambar di halaman ini adalah data contoh.
+
+{/* en */}
+
+An SQL exam in the lab has two needs that pull against each other. Students must be able to run real queries, but the internet should stay out of the room. This system runs from one laptop, and everyone connects over the local network. The database lab used it for its regular tests, then for the final exam.
+
+## What students see
+
+- A waiting room until the supervisor starts the exam.
+- An SQL editor with syntax highlighting, ERD diagrams and a results table.
+- Sample databases to read from, and a private sandbox for commands that change data.
+
+## What supervisors see
+
+- Who is connected, how many answers they have sent and what they scored.
+- A record of tab switches and attempts to log in with someone else’s student number.
+- Answers and logs as CSV downloads, or one `.sql` file per student.
+
+A tab switch is recorded as a warning. What it means is still for the supervisor to decide.
+
+## Who did what
+
+I built the application used for the regular tests: exam sessions, cheating logs, the dashboard, the waiting room, ERD diagrams and the mobile layout. Ahead of the final exam, Kevin Ardhana adapted it with an automatic grader, a private sandbox for each student, and stricter security and testing.
+
+## Behind the screen
+
+The server is FastAPI. SQLite stores sessions and scores, while student queries run in PostgreSQL with restricted permissions. Every name, question and score in these screenshots is sample data.

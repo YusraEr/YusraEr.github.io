@@ -1,0 +1,9 @@
+{
+  "name": "buku-tamu",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-23",
+  "observability": { "enabled": true },
+  "vars": { "SITUS": "https://yusraer.github.io" },
+  // Secret: SANDI, TURNSTILE, TELEGRAM_TOKEN, TELEGRAM_CHAT. Isi dengan `npx wrangler secret put NAMA`.
+  "d1_databases": [{ "binding": "DB", "database_name": "buku-tamu", "database_id": "6fda62f3-17df-4532-8edb-6864f192413e" }]
+}

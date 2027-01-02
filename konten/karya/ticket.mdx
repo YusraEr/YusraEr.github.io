@@ -1,0 +1,214 @@
+---
+kategori: data
+tahun: "2025"
+urutan: 6
+judul:
+  id: "EventHub: pengelolaan acara dan tiket"
+  en: "EventHub – Modern Event Management Platform"
+catatan:
+  id: "belum sempat difoto"
+  en: "no photo yet"
+ringkasan:
+  id: "Sistem e-tiket untuk admin, penyelenggara, dan peserta, dari membuat acara sampai memesan tiket."
+  en: "A full-featured e-ticketing system for managing events, enabling seamless interactions between admins, organizers, and attendees."
+peran:
+  id: "Pengembang"
+  en: "Developer"
+tautan:
+  - id: "Kode proyek"
+    en: "Project code"
+    url: "https://github.com/YusraEr/E-Ticketing-Event-Website"
+gambar:
+
+---
+
+## Ringkasan
+
+**EventHub** adalah platform pengelolaan acara yang menyatukan pembuatan acara, penjualan tiket, dan interaksi pengguna. Penyelenggara, admin, dan peserta bekerja di satu sistem.
+
+<Feedback variant="info" title="Tujuan utama" description="Menyederhanakan pengelolaan acara dan tiket lewat satu platform yang aman dan mudah dipakai." />
+
+## Mengapa EventHub?
+
+Mengelola acara berarti membuat acara, memantau tiket, mengurus peserta, dan memproses pembayaran. EventHub menawarkan:
+
+- Kendali terpusat untuk admin dan penyelenggara
+- Pemantauan tiket secara langsung
+- Pemesanan tiket yang mudah bagi peserta
+- Arsitektur berbasis Laravel
+
+## Cara kerjanya
+
+1. Admin mengelola pengguna, acara, dan laporan
+2. Penyelenggara membuat dan memantau acaranya
+3. Peserta mencari, memesan, dan mengulas acara
+4. Ketersediaan tiket diperbarui secara langsung
+5. Pembayaran dan pemesanan diproses dengan aman
+
+## Fitur inti
+
+<Table data={{ headers: [{ content: "Modul", key: "modul" }, { content: "Fitur", key: "fitur" }], rows: [["Pengelolaan acara", "Membuat, mengubah, menghapus acara, mengunggah gambar, mengelola tiket"], ["Dasbor pengguna", "Autentikasi, riwayat pemesanan, acara favorit, pengaturan profil"], ["Pencarian", "Saringan lanjutan, acara unggulan, ketersediaan langsung"], ["Panel admin", "Pengelolaan pengguna, kendali acara, analitik pemesanan"], ["Keamanan", "Autentikasi Sanctum, perlindungan CSRF/XSS, validasi masukan"]] }} />
+
+## Teknologi
+
+- **Frontend:** Laravel Blade, TailwindCSS, Alpine.js, Swiper.js
+- **Backend:** Laravel 11, PHP 8.1+, MySQL
+- **Pendukung:** Laravel Auth, integrasi pembayaran, pemrosesan gambar
+
+## Cara memasang
+
+Diperlukan PHP 8.1+, Composer, Node.js dan NPM, serta MySQL.
+
+<CodeBlock codes={[{ code: `git clone https://github.com/YusraEr/E-Ticketing-Event-Website.git
+cd E-Ticketing-Event-Website
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate`, language: "bash", label: "Persiapan" }, { code: `# Isi .env dengan kredensial basis data
+php artisan migrate --seed
+php artisan serve
+npm run dev`, language: "bash", label: "Jalankan" }]} />
+
+## Keamanan
+
+- Autentikasi Laravel Sanctum
+- Perlindungan CSRF
+- Pencegahan XSS dan SQL injection
+- Validasi masukan
+- Unggahan berkas yang aman
+
+{/* en */}
+
+## Overview
+
+**EventHub** is a modern event management platform that streamlines event creation, ticket sales, and user interaction. Built as an all-in-one e-ticketing system, it serves event organizers, admins, and attendees in managing and participating in events seamlessly.
+
+<Feedback
+  icon
+  variant="info"
+  title="Main Goal"
+  description="Simplify event management and ticketing through an integrated, secure, and user-friendly platform for all stakeholders."
+/>
+
+## Why EventHub?
+
+Managing events involves multiple challenges: creating events, tracking ticket availability, managing attendees, and processing payments. EventHub offers:
+
+- Centralized control for admins and organizers
+- Real-time ticket tracking
+- Easy ticket booking for attendees
+- Secure and scalable Laravel-based architecture
+
+With a full feature set and modern UI, EventHub is ideal for managing anything from small workshops to large conferences.
+
+## How It Works
+
+1. Admins manage users, events, and view reports
+2. Organizers create and track their own events
+3. Attendees browse, book, and review events
+4. Ticket availability updates in real time
+5. Payments and bookings processed securely
+
+## Core Features
+
+<Table
+  data={{
+    headers: [
+      { content: "Module", key: "module" },
+      { content: "Features", key: "features" },
+    ],
+    rows: [
+      [
+        "Event Management",
+        "Create, update, delete events, upload images, manage tickets",
+      ],
+      [
+        "User Dashboard",
+        "Authentication, booking history, favorite events, profile settings",
+      ],
+      [
+        "Search & Discovery",
+        "Advanced filters, featured events, real-time availability",
+      ],
+      ["Admin Panel", "User management, event control, booking analytics"],
+      ["Security", "Sanctum auth, CSRF/XSS protection, input validation"],
+    ],
+  }}
+/>
+
+## Tech Stack
+
+- **Frontend:** Laravel Blade, TailwindCSS, Alpine.js, Swiper.js
+- **Backend:** Laravel 11, PHP 8.1+, MySQL
+- **Utilities:** Laravel Auth, Payment Integration, Image Processing
+
+## Installation Guide
+
+To run the platform locally:
+
+<CodeBlock
+  marginBottom="16"
+  codes={[
+    {
+      code: `git clone https://github.com/YusraEr/E-Ticketing-Event-Website.git
+cd E-Ticketing-Event-Website
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate`,
+      language: "bash",
+      label: "Initial Setup",
+    },
+    {
+      code: `# Edit .env with your DB credentials
+php artisan migrate --seed
+php artisan serve
+npm run dev`,
+      language: "bash",
+      label: "Configure and Run",
+    },
+  ]}
+/>
+
+**Requirements:**
+
+- PHP 8.1+
+- Composer
+- Node.js & NPM
+- MySQL
+
+<Grid fillWidth columns="3" mobileColumns="2" gap="16">
+  <Column border="neutral-alpha-medium" padding="16" radius="m">
+    <Text>PHP 8.1+</Text>
+  </Column>
+  <Column border="neutral-alpha-medium" padding="16" radius="m">
+    <Text>Composer</Text>
+  </Column>
+  <Column border="neutral-alpha-medium" padding="16" radius="m">
+    <Text>Node.js & NPM</Text>
+  </Column>
+  <Column border="neutral-alpha-medium" padding="16" radius="m">
+    <Text>MySQL</Text>
+  </Column>
+</Grid>
+
+## Security Features
+
+- Laravel Sanctum authentication
+- CSRF protection
+- XSS and SQL Injection prevention
+- Input validation
+- Secure file uploads
+
+## Repository & Contact
+
+<CodeBlock
+  marginBottom="16"
+  codes={[
+    {
+      code: `https://github.com/YusraEr/E-Ticketing-Event-Website.git`,
+      language: "bash",
+      label: "GitHub Repository",
+    },
+  ]}
+/>

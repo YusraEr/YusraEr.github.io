@@ -1,0 +1,277 @@
+---
+kategori: data
+tahun: "2024"
+urutan: 8
+judul:
+  id: "BuangKit: sampah jadi nilai"
+  en: "BuangKit – Turn Trash into Value"
+catatan:
+  id: "sampahnya dapat poin"
+  en: "trash earns points"
+ringkasan:
+  id: "Aplikasi desktop yang memberi poin kepada warga yang menyetor sampah ke bank sampah terdekat."
+  en: "A GUI app that rewards users for recycling by connecting them to local waste banks. Designed to reduce urban waste through practical and profitable action."
+peran:
+  id: "Pengembang"
+  en: "Developer"
+tim:
+  - "Yusra Erlangga Putra"
+  - "Thahirah Awlyah Zahra"
+  - "Muhammad Ikhsan Saputra"
+  - "Rohsilia Gratia Simak"
+tautan:
+  - id: "Kode proyek"
+    en: "Project code"
+    url: "https://github.com/YusraEr/project-BuangKit"
+gambar:
+  - src: "/images/projects/buangkit/loginScene.webp"
+    id: "Layar masuk BuangKit"
+    en: "BuangKit login screen"
+  - src: "/images/projects/buangkit/homeScene.webp"
+    id: "Beranda BuangKit"
+    en: "BuangKit home screen"
+---
+
+## Ringkasan
+
+**BuangKit** singkatan dari *Buang, Uang, Bangkit*. Aplikasi ini mengajak warga kota membuang sampah dengan benar lewat poin yang bisa ditukar menjadi pulsa, token listrik, atau uang tunai. Pengguna dihubungkan dengan bank sampah terdekat.
+
+## Mengapa penting
+
+Pengelolaan sampah yang buruk menyebabkan pencemaran, risiko kesehatan, dan kerugian ekonomi. Sementara itu, banyak rumah tangga belum terbiasa memilah sampah atau datang ke bank sampah. BuangKit mengubah **sampah menjadi motivasi**.
+
+## Cara kerjanya
+
+- Mendaftar dan masuk untuk memantau setoran sampah
+- Melihat riwayat setoran (jenis, lokasi, berat, waktu)
+- Mengantar sampah ke bank sampah terdekat
+- Mengumpulkan poin dan menukarnya dengan pulsa, listrik, atau saldo dompet digital
+
+<CodeBlock codes={[{ code: `1. Masuk atau daftar sebagai pengguna baru
+2. Cek bank sampah terdekat
+3. Setor sampah rumah tangga yang sudah dipilah
+4. Kumpulkan dan pantau poin
+5. Tukarkan hadiah lewat aplikasi`, language: "text", label: "Perjalanan pengguna" }]} />
+
+## Dampak yang dituju
+
+- Mengajari warga memilah dan menghargai sampah rumah tangga
+- Memberi insentif untuk bertindak berkelanjutan
+- Mengurangi sampah kota yang tidak terkelola
+- Mendukung digitalisasi bank sampah
+
+## Fitur utama
+
+<Table data={{ headers: [{ content: "Fitur", key: "fitur" }, { content: "Keterangan", key: "ket" }], rows: [["Masuk/Daftar", "Akses aman dengan profil dan riwayat pengguna"], ["Riwayat sampah", "Catatan rinci semua setoran"], ["Hadiah", "Poin untuk tiap setoran di bank sampah terverifikasi"], ["Tukar poin", "Poin menjadi pulsa, listrik, atau saldo dompet digital"]] }} />
+
+## Penerapan teknis (konsep OOP)
+
+Aplikasi dibuat dengan Java dan JavaFX:
+
+- **Abstraksi**: metode antarmuka untuk menyiapkan tampilan
+- **Enkapsulasi**: kolom privat dengan getter/setter pada model
+- **Pewarisan**: kelas halaman mewarisi logika tampilan yang sama
+- **Polimorfisme**: metode yang ditimpa untuk perilaku khusus
+- **Pemakaian ulang**: subkelas untuk tata letak dan navigasi bersama
+
+## Tim
+
+Tim TAYI, Universitas Hasanuddin, dengan mentor Muhammad Thoriq Ali Said (29 Mei 2024).
+
+## Tampilan aplikasi
+
+### Masuk
+
+<Media src="/images/projects/buangkit/loginScene.webp" alt="Layar Masuk" aspectRatio="16/9" />
+
+### Daftar
+
+<Media src="/images/projects/buangkit/registerScene.webp" alt="Layar Daftar" aspectRatio="16/9" />
+
+### Beranda
+
+<Media src="/images/projects/buangkit/homeScene.webp" alt="Layar Beranda" aspectRatio="16/9" />
+
+### Riwayat
+
+<Media src="/images/projects/buangkit/historyScene.webp" alt="Layar Riwayat" aspectRatio="16/9" />
+
+### Hadiah
+
+<Media src="/images/projects/buangkit/rewardScene.webp" alt="Layar Hadiah" aspectRatio="16/9" />
+
+### Tukar poin
+
+<Media src="/images/projects/buangkit/pointExchange.webp" alt="Layar Tukar poin" aspectRatio="16/9" />
+
+### Input sampah
+
+<Media src="/images/projects/buangkit/trashScene.webp" alt="Layar Input sampah" aspectRatio="16/9" />
+
+{/* en */}
+
+## Overview
+
+**BuangKit** stands for *Buang, Uang, Bangkit* (Throw, Money, Rise). It is a GUI app that encourages urban residents to dispose of their waste properly by rewarding them with points that can be exchanged for digital credit, electricity tokens, or cash.
+
+The app connects users to nearby waste banks and helps solve real environmental challenges through daily actions.
+
+## Why This Matters
+
+Waste is one of the most pressing problems in urban environments. Improper waste handling causes:
+
+- Environmental pollution  
+- Health risks to communities  
+- Economic losses due to unmanaged waste systems  
+
+At the same time, many households are not engaged with waste banks or proper sorting practices. BuangKit changes that by turning **trash into motivation**.
+
+## How It Works
+
+BuangKit users can:
+
+- Register and log in to track their waste transactions  
+- See a detailed history of waste drop-offs (type, location, weight, time)  
+- Deliver trash to the nearest waste bank  
+- Earn reward points  
+- Redeem those points for useful digital benefits (phone credit, electricity, e-wallet)  
+
+<CodeBlock
+  marginBottom="16"
+  codes={[
+    {
+      code:
+`1. Log in or register as a new user
+2. Check the nearest waste bank
+3. Drop off sorted household trash
+4. Earn and track reward points
+5. Redeem rewards through the app`,
+      language: "text",
+      label: "User Journey"
+    }
+  ]}
+/>
+
+## Real Impact
+
+BuangKit aims to:
+
+- Educate citizens on sorting and valuing household waste  
+- Empower users with financial incentives to act sustainably  
+- Reduce unmanaged waste in cities  
+- Support and digitize local waste bank networks  
+
+This model offers a **win-win** for both citizens and the environment.
+
+## Key Features
+
+<Table 
+  data={{
+    headers: [
+      { content: "Feature", key: "feature" },
+      { content: "Description", key: "description" }
+    ],
+    rows: [
+      ["Login/Register", "Secure access with user profile and history tracking"],
+      ["Waste History", "Detailed record of all past submissions"],
+      ["Rewards", "Earn points for each drop-off at verified waste banks"],
+      ["Point Exchange", "Convert points into credit, electricity, or e-wallet balance"]
+    ]
+  }}
+/>
+
+## Technical Implementation (OOP Concepts)
+
+The app is built using Java and JavaFX, applying object-oriented programming principles:
+
+- **Abstraction**: Interface methods for initializing UI
+- **Encapsulation**: Private fields with getters/setters in models
+- **Inheritance**: Page classes inherit common UI logic
+- **Polymorphism**: Overridden methods for custom behaviors
+- **Reusability**: Subclasses for shared layouts and navigation
+
+
+## Team & Mentors
+
+**Team Name**: TAYI  
+**University**: Universitas Hasanuddin  
+**Mentor**: Muhammad Thoriq Ali Said  
+**Mentoring Date**: May 29, 2024
+
+**Members**: Yusra Erlangga Putra, Thahirah Awlyah Zahra, Muhammad Ikhsan Saputra, Rohsilia Gratia Simak
+
+## Repository
+
+<CodeBlock
+  marginBottom="16"
+  codes={[
+    {
+      code: `https://github.com/YusraEr/project-BuangKit.git`,
+      language: "bash",
+      label: "GitHub Repository"
+    }
+  ]}
+/>
+---
+## Application Screens
+
+### Login  
+<Media
+  src="/images/projects/buangkit/loginScene.webp"
+  sizes="640px"
+  alt="Login screen"
+  aspectRatio="16/9"
+  radius="l"
+/>
+
+### Register  
+<Media
+  src="/images/projects/buangkit/registerScene.webp"
+  sizes="640px"
+  alt="Register screen"
+  aspectRatio="16/9"
+  radius="l"
+/>
+
+### Home  
+<Media
+  src="/images/projects/buangkit/homeScene.webp"
+  sizes="640px"
+  alt="Home screen"
+  aspectRatio="16/9"
+  radius="l"
+/>
+
+### History  
+<Media
+  src="/images/projects/buangkit/historyScene.webp"
+  sizes="640px"
+  alt="History screen"
+  aspectRatio="16/9"
+  radius="l"
+/>
+### Rewards  
+<Media
+  src="/images/projects/buangkit/rewardScene.webp"
+  sizes="640px"
+  alt="Rewards screen"
+  aspectRatio="16/9"
+  radius="l"
+/>
+### Point Exchange  
+<Media
+  src="/images/projects/buangkit/pointExchange.webp"
+  sizes="640px"
+  alt="Point Exchange screen"
+  aspectRatio="16/9"
+  radius="l"
+/>
+
+### Trash Input  
+<Media
+  src="/images/projects/buangkit/trashScene.webp"
+  sizes="640px"
+  alt="Trash Input screen"
+  aspectRatio="16/9"
+  radius="l"
+/>

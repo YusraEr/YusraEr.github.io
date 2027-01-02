@@ -1,0 +1,78 @@
+---
+kategori: data
+tahun: "2026"
+urutan: 1
+judul:
+  id: "SpineX-YSR: triase dan deteksi lesi tulang belakang"
+  en: "SpineX-YSR: triage and lesion detection for spine X-rays"
+catatan:
+  id: "detektor saya kalah. tetap saya tulis."
+  en: "my detector lost. I still wrote it down."
+ringkasan:
+  id: "Skripsi saya. Dua model membaca rontgen tulang belakang berurutan: yang pertama memilah mana yang perlu diperiksa, yang kedua menandai letak lesinya."
+  en: "My undergraduate thesis. Two models read spine X-rays in sequence: the first decides which ones need a closer look, the second marks where the lesions are."
+peran:
+  id: "Peneliti dan pengembang"
+  en: "Researcher and developer"
+tautan:
+  - id: "Buka situsnya"
+    en: "Open the site"
+    url: "https://yusraer.github.io/SpineX-ysr-web/"
+  - id: "Kode penelitian"
+    en: "Research code"
+    url: "https://github.com/YusraEr/spineX-ysr"
+gambar:
+  - src: "/images/karya/spinex-ysr/01.webp"
+    id: "Dashboard hasil uji: diagram batang AUROC dan tabel keputusan pada dua batas skor"
+    en: "Test dashboard: AUROC bar chart and a decision table at two score thresholds"
+  - src: "/images/karya/spinex-ysr/02.webp"
+    id: "Halaman demo: skor 0,95 dan kotak temuan pada rontgen lumbar. Rontgen dari LUMOS, CC BY-NC 4.0"
+    en: "Demo page: a score of 0.95 and finding boxes on a lumbar X-ray. X-ray from LUMOS, CC BY-NC 4.0"
+  - src: "/images/karya/spinex-ysr/03.webp"
+    id: "Sampul skripsi. Foto: U.S. Navy Medicine (domain publik), Semtrio (CC BY 2.0), Mikael Häggström (CC0), dan rontgen dari LUMOS (CC BY-NC 4.0)"
+    en: "Thesis cover. Photos: U.S. Navy Medicine (public domain), Semtrio (CC BY 2.0), Mikael Häggström (CC0), and X-rays from LUMOS (CC BY-NC 4.0)"
+---
+
+Judul lengkapnya *Rancang Bangun Sistem Informasi Triase dan Deteksi Multi-Lesi Tulang Belakang pada Radiograf Polos Menggunakan DERNet dan YOLO11-L*, skripsi di Program Studi Sistem Informasi, Universitas Hasanuddin.
+
+## Masalahnya
+
+Sebagian besar lesi tulang belakang sangat kecil di dalam gambar: sekitar 91% kotak anotasi menempati kurang dari 1% luas citra. Jenisnya juga timpang. Osteofit muncul 10.025 kali di data latih detektor, sedangkan ruas kolaps hanya 212 kali.
+
+## Cara kerjanya
+
+1. **DERNet** menggabungkan DenseNet-121, EfficientNetV2-S, dan ResNet-50 untuk memberi satu skor: normal atau abnormal.
+2. Hanya citra yang melewati batas skor yang diteruskan ke **YOLO11-L**, yang menandai tujuh jenis lesi.
+
+## Hasilnya
+
+Pengujian memakai 2.077 radiograf dari 1.000 studi VinDr-SpineXR.
+
+- Triase mencapai AUROC 91,39%.
+- Pada batas 0,2640, sensitivitasnya 94,74% dan spesifisitasnya 58,88%. Batas ini sengaja memilih lebih banyak pemeriksaan ulang daripada lebih banyak kasus terlewat.
+- Modifikasi arsitektur detektor saya **tidak** melampaui YOLO11-L standar: rerata mAP50 36,01% berbanding 39,30%. Konfigurasinya sudah dikunci sebelum data uji dibuka, jadi hasil itu saya laporkan apa adanya.
+
+Situs pendampingnya menjelaskan kedua langkah itu kepada orang awam, lengkap dengan bagian kekeliruan model. Ini prototipe riset, bukan alat diagnosis.
+
+{/* en */}
+
+The full title is *Design of an Information System for Triage and Multi-Lesion Detection of the Spine on Plain Radiographs Using DERNet and YOLO11-L*, an undergraduate thesis in Information Systems at Universitas Hasanuddin.
+
+## The problem
+
+Most spine lesions are tiny inside the image: about 91% of annotated boxes cover less than 1% of it. The classes are lopsided too. Osteophytes appear 10,025 times in the detector's training data, vertebral collapse only 212 times.
+
+## How it works
+
+1. **DERNet** combines DenseNet-121, EfficientNetV2-S and ResNet-50 into one score: normal or abnormal.
+2. Only images above the threshold go on to **YOLO11-L**, which marks seven types of lesion.
+
+## The results
+
+Testing used 2,077 radiographs from 1,000 VinDr-SpineXR studies.
+
+- Triage reached an AUROC of 91.39%.
+- At a threshold of 0.2640, sensitivity is 94.74% and specificity 58.88%. That threshold deliberately prefers more second looks over more missed cases.
+- My changes to the detector **did not** beat the standard YOLO11-L: a mean mAP50 of 36.01% against 39.30%. The configuration was locked before the test data was opened, so I report it as it is.
+
+The companion site explains both steps to people outside the field, including where the model gets it wrong. This is a research prototype, not a diagnostic tool.

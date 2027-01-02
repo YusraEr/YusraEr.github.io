@@ -1,0 +1,13 @@
+{
+  "name": "buku-tamu",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 execute buku-tamu --local --file skema.sql && wrangler dev",
+    "uji": "node --test"
+  },
+  "devDependencies": {
+    "miniflare": "^5.20261217.1",
+    "wrangler": "^4.177.0"
+  }
+}

@@ -1,0 +1,6 @@
+import { DaftarKarya, metaDaftar } from "@/halaman/karya";
+
+export const metadata = metaDaftar("en");
+export default function Halaman() {
+  return <DaftarKarya bahasa="en" />;
+}

@@ -1,0 +1,5 @@
+[
+  { "berkas": "ceramah", "id": ["di depan", "Yusra berbicara memegang mikrofon"], "en": ["up front", "Yusra speaking with a microphone"] },
+  { "berkas": "lab2", "id": ["di kelas", "Yusra menjelaskan access modifier di depan kelas"], "en": ["in class", "Yusra explaining access modifiers to a class"] },
+  { "berkas": "lab", "id": ["di lab", "Yusra mendampingi mahasiswa di laboratorium pemrograman"], "en": ["in the lab", "Yusra assisting students in the programming lab"] }
+]

@@ -1,0 +1,74 @@
+---
+kategori: data
+tahun: "2026"
+urutan: 3
+judul:
+  id: "Aplikasi kas masjid dan TPQ"
+  en: "Bookkeeping apps for a mosque and its Qur’an schools"
+catatan:
+  id: "Excel-nya sudah pensiun"
+  en: "the Excel file has retired"
+ringkasan:
+  id: "Tiga aplikasi web dari satu keluarga kode yang menggantikan berkas Excel salinan tangan: catat sekali, lalu saldo dan laporannya dihitung sendiri."
+  en: "Three web apps from one family of code, replacing hand-copied Excel files: record once, and the balances and reports work themselves out."
+peran:
+  id: "Perancang dan pengembang"
+  en: "Designer and developer"
+gambar:
+  - src: "/images/karya/kas-masjid-tpq/01.webp"
+    id: "Buku kas masjid di laptop, berisi data contoh"
+    en: "The mosque ledger on a laptop, with sample data"
+  - src: "/images/karya/kas-masjid-tpq/02.webp"
+    id: "Buku kas TPQ di laptop dengan pilihan buku Iuran, Infaq, Seragam, dan Masra, berisi data contoh"
+    en: "The Qur’an school ledger on a laptop with separate books, with sample data"
+  - src: "/images/karya/kas-masjid-tpq/03.webp"
+    id: "Buku kas masjid di ponsel, berisi data contoh"
+    en: "The mosque ledger on a phone, with sample data"
+  - src: "/images/karya/kas-masjid-tpq/04.webp"
+    id: "Buku kas TPQ di ponsel, berisi data contoh"
+    en: "The Qur’an school ledger on a phone, with sample data"
+---
+
+Pembukuan Masjid Al Mubarak Trika dulu hidup di berkas Excel berisi 14 sheet yang disalin dengan tangan. TPQ-nya punya tiga berkas lagi. Setiap angka ditulis berkali-kali, dan setiap penulisan ulang adalah kesempatan untuk salah.
+
+## Tiga aplikasi, satu cara kerja
+
+- **Kas masjid**: buku kas, infaq QRIS, cadangan rutin, laporan Jumat, dan buku Ramadhan.
+- **Kas TPQ**: buku Iuran, Infaq, Seragam, dan Masra, beserta tunggakan, beasiswa, ujrah, dan laporan bulanan.
+- **Buku TPQ**: versi umum untuk TPQ lain. Kodenya satu, tetapi setiap TPQ punya alamat dan basis data sendiri.
+
+## Yang dijaga
+
+1. Istilah dari Excel dipertahankan. Debet, kredit, dan kode dua huruf tetap di tempat yang sudah dikenal.
+2. Setiap angka bisa ditelusuri ke transaksinya.
+3. Mencatat dari ponsel harus lebih singkat daripada mengetik di Excel.
+4. Selisih ditunjukkan, tidak disembunyikan. Angka yang sudah dilaporkan tidak diubah; koreksinya menjadi baris baru.
+
+## Di balik layar
+
+Antarmukanya memakai React, servernya Hono di Cloudflare Workers dengan basis data D1. Arah uang tidak dibedakan dengan warna saja, dan semua layar terbaca pada lebar 360 piksel.
+
+Kodenya tertutup karena menyangkut keuangan lembaga. Semua nama dan angka pada gambar di halaman ini adalah data contoh.
+
+{/* en */}
+
+The books of Al Mubarak Trika mosque used to live in an Excel file with 14 hand-copied sheets. Its Qur’an school (TPQ) had three more files. Every number was written several times, and every rewrite was a chance to get it wrong.
+
+## Three apps, one way of working
+
+- **Mosque ledger**: cash book, QRIS donations, routine reserves, the Friday report and a separate Ramadan book.
+- **TPQ ledger**: separate books for fees, donations, uniforms and the Masra programme, plus arrears, scholarships, teacher pay and monthly reports.
+- **Buku TPQ**: a general version for other schools. One codebase, but every school has its own address and database.
+
+## What stays true
+
+1. The vocabulary from Excel is kept. Debit, credit and two-letter codes stay where people expect them.
+2. Every figure can be traced back to its transaction.
+3. Recording on a phone has to be shorter than typing in Excel.
+4. Discrepancies are shown, not hidden. Reported figures never change; a correction becomes a new line.
+
+## Behind the screen
+
+The interface is React; the server is Hono on Cloudflare Workers with a D1 database. Colour is never the only sign of money going in or out, and every screen is readable at 360 pixels wide.
+
+The code is private because it handles the institutions’ money. Every name and figure in these screenshots is sample data.

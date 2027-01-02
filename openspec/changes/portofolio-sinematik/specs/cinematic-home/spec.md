@@ -1,0 +1,94 @@
+# Spec Delta
+
+## Purpose
+
+Beranda sinematik yang memperkenalkan Yusra lewat satu cerita: kaca pembesar yang mencari hal menarik di luar yang normal.
+
+## ADDED Requirements
+
+### Requirement: Enam adegan berurutan
+Beranda SHALL menyajikan enam adegan dalam satu alur scroll: Meja, Temuan, Karya Data, Karya Desain, Ruangan, dan Malam. Suasana SHALL bergerak dari cahaya sore hangat ke gelap.
+
+#### Scenario: Menggulir dari awal sampai akhir
+- **WHEN** pengunjung menggulir dari atas ke bawah
+- **THEN** keenam adegan muncul sesuai urutan, dan adegan terakhir berisi kontak
+
+#### Scenario: Menggulir balik
+- **WHEN** pengunjung menggulir ke atas dari adegan mana pun
+- **THEN** animasi berjalan mundur tanpa lompatan
+
+### Requirement: Kaca pembesar sebagai benang merah
+Kaca pembesar yang sama SHALL hadir di setiap adegan, dan isi di balik lensa SHALL tampak diperbesar.
+
+#### Scenario: Lensa di atas nama
+- **WHEN** adegan Meja tampil
+- **THEN** sebagian nama Yusra terlihat membesar di balik lensa
+
+### Requirement: Bidang di kertas nama dapat dipilih
+Data, Desain grafis, dan Tulisan yang tercetak di kertas nama SHALL menjadi tautan ke bagian terkait. Tautan SHALL tetap menempel pada kertas saat kamera bergerak dan dapat dipakai dengan penunjuk, sentuhan, dan papan ketik.
+
+#### Scenario: Menyorot bidang
+- **WHEN** pengunjung menyorot atau memfokuskan salah satu bidang
+- **THEN** bidang itu dilingkari coretan merah dan muncul catatan tulisan tangan di kertas
+
+#### Scenario: Memilih bidang
+- **WHEN** pengunjung memilih salah satu bidang
+- **THEN** halaman membuka bagian yang sesuai tanpa harus menonton seluruh animasi
+
+### Requirement: Temuan di kertas grafik
+Adegan Temuan SHALL menampilkan kertas grafik bertuliskan "normal itu membosankan", dengan lensa berhenti di satu titik di luar kurva.
+
+#### Scenario: Lensa menemukan pencilan
+- **WHEN** adegan Temuan selesai
+- **THEN** titik di luar kurva dan catatan "nah, ini menarik" terbaca di dalam lensa
+
+### Requirement: Transisi dari objek
+Perpindahan dari Temuan ke Karya Data dan antar kelompok karya SHALL terjadi dengan kamera masuk menembus lensa, bukan dengan potongan atau pudar polos.
+
+#### Scenario: Masuk ke karya
+- **WHEN** pengunjung melewati akhir adegan Temuan
+- **THEN** isi lensa membesar sampai memenuhi layar dan menjadi adegan berikutnya
+
+### Requirement: Adegan selalu lengkap
+Setiap adegan SHALL memuat latar, benda pendukung, dan bayangan yang konsisten. Objek utama MUST NOT tampil sendirian di latar kosong.
+
+#### Scenario: Pemeriksaan adegan
+- **WHEN** satu frame diam diambil dari tengah adegan mana pun
+- **THEN** terlihat permukaan atau ruangan nyata, sedikitnya tiga benda pendukung, dan arah cahaya yang sama dengan bayangannya
+
+### Requirement: Adegan bereaksi dan terus hidup
+Pada perangkat dengan WebGL, adegan SHALL bereaksi pada kursor dan bayangan daun SHALL terus berayun pelan, juga saat halaman diam. Kaca pembesar dan titik merah SHALL dapat dipegang dan digeser, dengan cahaya dan bayangan yang searah dengan latarnya.
+
+#### Scenario: Kursor bergerak
+- **WHEN** pengunjung menggerakkan kursor di atas adegan
+- **THEN** benda yang lebih tinggi bergeser lebih jauh daripada meja, dan tautan di kertas nama tetap menempel
+
+#### Scenario: Halaman dibiarkan diam
+- **WHEN** pengunjung berhenti menggulir di Meja, Data, Desain, Ruangan, atau Malam
+- **THEN** selalu ada yang bergerak: bayangan daun, bintang di jendela, atau ngengat di bawah lampu
+
+#### Scenario: Titik merah melompat
+- **WHEN** pengunjung menggulir dari Meja ke Data
+- **THEN** selalu terlihat tepat satu titik merah, dari grafik sampai menjadi kepala pasak
+
+#### Scenario: Memindahkan kaca pembesar
+- **WHEN** pengunjung menarik kaca pembesar lalu melepasnya
+- **THEN** isi di balik lensa ikut berubah, lensa tinggal di tempat baru, dan kembali ke jalurnya saat halaman digulir
+
+#### Scenario: Usapan di layar sentuh
+- **WHEN** pengunjung mengusap tegak di atas kaca pembesar
+- **THEN** halaman tetap bergulir
+
+### Requirement: Scroll tetap milik pengunjung
+Gerakan SHALL mengikuti scroll bawaan browser. Halaman MUST NOT mengunci, mempercepat, atau membelokkan arah scroll.
+
+#### Scenario: Berhenti di tengah adegan
+- **WHEN** pengunjung berhenti menggulir
+- **THEN** gerakan kamera mereda dalam satu detik dan posisi halaman tidak berpindah sendiri
+
+### Requirement: Navigasi langsung
+Beranda SHALL menyediakan navigasi ke Karya, Tulisan, Tentang, dan Kontak yang dapat dipakai sejak adegan pertama.
+
+#### Scenario: Pengunjung terburu-buru
+- **WHEN** pengunjung memilih Kontak pada adegan pertama
+- **THEN** bagian kontak tampil tanpa harus menonton seluruh animasi
