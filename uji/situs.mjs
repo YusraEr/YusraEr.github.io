@@ -625,11 +625,11 @@ test('foto terangkat: miring menurut kursor, atau gulir di layar sentuh, dan dia
 });
 
 test('rincian karya data memakai sisi kanan layar: judul di kiri, bacaan dan gambar sampai ke tepi kanan', async () => {
-  const h = await peramban.newPage({ viewport: { width: 1440, height: 900 } });
-  for (const s of ['spinex-ysr', 'kas-masjid-tpq', 'ticket', 'stroke-prediction']) {
-    await h.goto(`${asal}/work/${s}/`);
+  const h = await peramban.newPage();
+  for (const width of [1440, 840]) for (const s of ['spinex-ysr', 'kas-masjid-tpq', 'ticket', 'stroke-prediction']) {
+    await h.setViewportSize({ width, height: 900 }); await h.goto(`${asal}/work/${s}/`);
     const [tengah, judul, isi, kanan, lebar] = await h.evaluate(() => { const k = (q) => document.querySelector(q).getBoundingClientRect(); return [innerWidth / 2, k('.isi > h2').right, k('.isi > h2 + *').left, Math.max(...[...document.querySelectorAll('.rinci > .media, .isi > *, .deret figure')].map((e) => e.getBoundingClientRect().right)), innerWidth]; });
-    assert.ok(judul < isi && isi < tengah && kanan > lebar - 60 && kanan <= lebar, `${s}: ${[judul, isi, kanan]}`);
+    assert.ok(judul < isi && isi < tengah && kanan > lebar - 60 && kanan <= lebar, `${width} ${s}: ${[judul, isi, kanan]}`);
   }
   await h.close();
 });
