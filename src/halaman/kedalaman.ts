@@ -1,4 +1,4 @@
-// Poster 2D yang punya kedalaman: bagian dekat bergeser lebih jauh mengikuti gulir, atau mengikuti kursor bila fotonya sedang didekatkan.
+// Poster 2D yang punya kedalaman: bagian dekat bergeser lebih jauh mengikuti kursor, atau gulir di layar sentuh.
 // Semua poster di satu halaman memakai satu konteks WebGL dan satu pengulangan; yang tidak terlihat tidak digambar dan teksturnya dilepas.
 const KUAT = 0.022; // geseran terjauh, bagian dari lebar gambar
 const TEGAK = "attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0,1);}";
@@ -64,6 +64,7 @@ function gambar(daftar: Poster[]) {
     p.kanvas.getContext("2d")!.drawImage(kanvas, kiri, kanvas.height - bawah - h, w, h, 0, 0, w, h); p.kanvas.dataset.siap = "";
   });
 }
+const sentuh = () => matchMedia("(hover: none)").matches;
 function langkah() {
   const gerak: Poster[] = [];
   for (const p of poster.values()) {
@@ -71,7 +72,7 @@ function langkah() {
     const k = p.kanvas.getBoundingClientRect();
     if (k.bottom < 0 || k.top > innerHeight) continue;
     let { x, y } = kursor;
-    if (!p.ikutKursor) { y = Math.max(-1, Math.min(1, ((k.top + k.height / 2) / innerHeight) * 2 - 1)); x = y * 0.6; }
+    if (sentuh() && !p.ikutKursor) { y = Math.max(-1, Math.min(1, ((k.top + k.height / 2) / innerHeight) * 2 - 1)); x = y * 0.6; }
     if (Math.hypot(x - p.x, y - p.y) < 0.002) continue;
     p.x += (x - p.x) * 0.07; p.y += (y - p.y) * 0.07; gerak.push(p);
   }
@@ -81,7 +82,7 @@ function langkah() {
 /** Membangunkan pengulangan; ia berhenti sendiri setelah semua poster sampai di tempatnya. */
 const jalan = () => { bingkai ||= requestAnimationFrame(langkah); };
 
-/** Menghidupkan satu poster; kanvas menutupi gambar persis. Mengembalikan pembersihnya. */
+/** Menghidupkan satu poster; kanvas menutupi gambar persis. ikutKursor = di layar sentuh pun mengikuti jari, dipakai saat fotonya didekatkan. Mengembalikan pembersihnya. */
 export function hidupkan(kanvas: HTMLCanvasElement, img: HTMLImageElement, dalam: string, ikutKursor = false) {
   if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
   if (!poster.size) {

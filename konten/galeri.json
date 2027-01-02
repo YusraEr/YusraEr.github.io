@@ -1,5 +1,11 @@
 [
   { "berkas": "ceramah", "id": ["di depan", "Yusra berbicara memegang mikrofon"], "en": ["up front", "Yusra speaking with a microphone"] },
   { "berkas": "lab2", "id": ["di kelas", "Yusra menjelaskan access modifier di depan kelas"], "en": ["in class", "Yusra explaining access modifiers to a class"] },
-  { "berkas": "lab", "id": ["di lab", "Yusra mendampingi mahasiswa di laboratorium pemrograman"], "en": ["in the lab", "Yusra assisting students in the programming lab"] }
+  { "berkas": "lab", "id": ["di lab", "Yusra mendampingi mahasiswa di laboratorium pemrograman"], "en": ["in the lab", "Yusra assisting students in the programming lab"] },
+  { "berkas": "contoh-jendela", "contoh": true, "id": ["jendela", "Foto contoh: langit sore dari jendela ruang kerja"], "en": ["window", "Sample photo: evening sky from the study window"] },
+  { "berkas": "contoh-kipas", "contoh": true, "id": ["kipas warna", "Foto contoh: kipas contoh warna di atas alas potong"], "en": ["swatches", "Sample photo: a colour swatch fan on a cutting mat"] },
+  { "berkas": "contoh-lampu", "contoh": true, "id": ["lampu", "Foto contoh: lampu belajar merah di depan dinding poster"], "en": ["lamp", "Sample photo: a red desk lamp in front of a poster wall"] },
+  { "berkas": "contoh-titik", "contoh": true, "id": ["si titik", "Foto contoh: titik merah di bawah kaca pembesar"], "en": ["the dot", "Sample photo: the red dot under a magnifying glass"] },
+  { "berkas": "contoh-kitab", "contoh": true, "id": ["kitab", "Foto contoh: deretan kitab di samping secangkir kopi"], "en": ["books", "Sample photo: a row of books beside a cup of coffee"] },
+  { "berkas": "contoh-biji", "contoh": true, "id": ["biji", "Foto contoh: papan biji dengan satu biji merah"], "en": ["beads", "Sample photo: a bead board with a single red bead"] }
 ]

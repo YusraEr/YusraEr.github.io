@@ -6,8 +6,16 @@ html:has(.beranda) { scroll-padding-top: 0; background: #1a0e07; color: #f7ecd9;
 .atas-gambar::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -2.2rem; background: linear-gradient(#120a06d9 35%, #120a0600); pointer-events: none }
 .atas-gambar nav { flex-wrap: nowrap; gap: clamp(9px, 2.4vw, 2.4rem); font-size: clamp(13.5px, 3.9vw, 1rem) } .atas-gambar nav a { padding-block: .75rem } .atas-gambar .nama { font-size: clamp(1.05rem, 4.6vw, 1.3rem) }
 .atas-gambar a:hover { color: inherit }
-.suara { flex: none; align-self: center; width: 2.75rem; height: 2.75rem; margin: 0 -.6rem; padding: .55rem; border: 0; background: none; color: inherit } .suara[hidden] { display: none }
-.suara svg { display: block; fill: none; stroke: currentcolor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round } .suara path:first-child { fill: currentcolor } .suara[aria-pressed=true] .bisu, .suara[aria-pressed=false] .bunyi { display: none }
+.roda { flex: none; align-self: center; width: 2.75rem; height: 2.75rem; margin: 0 -.6rem; padding: .55rem; border: 0; background: none; color: inherit; cursor: pointer } .roda[hidden] { display: none }
+.roda svg { display: block; fill: none; stroke: currentcolor; stroke-width: 1.8; stroke-linecap: round }
+.pengaturan { position: fixed; inset: 4.2rem var(--tepi) auto auto; width: min(19rem, 100vw - 2 * var(--tepi)); margin: 0; padding: .8rem 1.1rem; border: 1px solid #ffffff2e; background: #1a0f09c7; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); color: #f6ecdc; font-size: .95rem; opacity: 0; translate: 0 -.5rem; transition: opacity .25s, translate .25s, display .25s allow-discrete, overlay .25s allow-discrete }
+.pengaturan:popover-open { opacity: 1; translate: 0 } @starting-style { .pengaturan:popover-open { opacity: 0; translate: 0 -.5rem } }
+.pengaturan label { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; cursor: pointer } .pengaturan output { opacity: .7; font-variant-numeric: tabular-nums }
+.pengaturan input[type=range] { width: 8rem; height: 2rem; accent-color: #e0502b; cursor: pointer } .pengaturan select { padding: .35rem .4rem; border: 1px solid #ffffff59; border-radius: 0; background: #1a0f09; color: inherit; font: inherit }
+.pengaturan :is([role=switch], .suara) { appearance: none; flex: none; width: 2.6rem; height: 1.4rem; margin: 0; padding: 2px; border: 1px solid #ffffff73; background: none; cursor: pointer; transition: background .2s } .pengaturan :is([role=switch], .suara)::before { content: ""; display: block; height: 100%; aspect-ratio: 1; background: #f6ecdc; transition: translate .2s }
+.pengaturan :is([role=switch]:checked, .suara[aria-pressed=true]) { background: #c8431b; border-color: #c8431b } .pengaturan :is([role=switch]:checked, .suara[aria-pressed=true])::before { translate: 1.2rem }
+.pengaturan [type=reset] { margin: .3rem 0 .2rem; padding: .5rem 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .25em; cursor: pointer } .pengaturan :focus-visible { outline: 2px solid #ff9a7c; outline-offset: 2px }
+@media (prefers-reduced-motion: reduce) { .pengaturan { transition: none } .pengaturan .tiga-d { display: none } }
 .saklar { display: none } .bergerak .saklar { display: inline-block; margin-top: 1rem; padding: .55rem 1rem; border: 1.5px solid; background: none; color: inherit; font: 600 1rem Grotesk } .bergerak .saklar:hover { background: #f7ecd9; color: #1a0e07 }
 .panggung:is([data-kursor=lup], [data-kursor=bola]) { cursor: var(--pegang, grab) } .panggung[data-kursor=pegang] { cursor: var(--bawa, grabbing) } .panggung:is([data-kursor=lampu], [data-kursor=foto]) { cursor: var(--lihat, pointer) }
 
@@ -72,7 +80,7 @@ html:not(.bergerak) .t2 { display: none }
 .bergerak .kartu > :last-child { grid-area: 1 / 2; display: flex; gap: 1.1rem; white-space: nowrap } .bergerak .kartu > :last-child:has(a + a) { grid-area: auto / 1 / auto / -1 } .bergerak .kartu > p:not(:last-child) { text-wrap: pretty } .bergerak .kartu li + li { margin-top: .15rem }
 .bergerak #tulisan .kartu > p:not(:last-child) { display: none } /* dua judul tulisan sudah menjelaskan */
 .bergerak .lapis.alih { display: block }
-@media (max-width: 400px) { .atas-gambar { gap: .5rem } .atas-gambar nav { gap: 7px; font-size: 13px } .suara { width: 2.4rem; height: 2.4rem; margin: 0 -.55rem 0 -.4rem } }
+@media (max-width: 400px) { .atas-gambar { gap: .5rem } .atas-gambar nav { gap: 7px; font-size: 13px } .roda { width: 2.4rem; height: 2.4rem; margin: 0 -.55rem 0 -.4rem } }
 @media (orientation: portrait) {
   .t1 { top: auto; bottom: 9%; width: auto; right: var(--tepi); font-size: 1.25rem }
   .t2, .t3 { top: max(8.5%, 4.6rem); color: #f7ecd9 }

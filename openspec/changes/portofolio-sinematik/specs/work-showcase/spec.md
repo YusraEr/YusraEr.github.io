@@ -25,7 +25,7 @@ Setiap karya SHALL memiliki halaman berisi judul, tahun, peran, ringkasan, gamba
 - **THEN** tombol tautan tidak ditampilkan
 
 ### Requirement: Foto didekatkan dengan klik
-Foto di halaman karya, tulisan, Tentang, dan Galeri SHALL diam saat disentuh kursor, dan SHALL terangkat mendekat ke tengah layar saat diklik, sementara halaman di belakangnya menggelap.
+Foto di halaman karya, tulisan, Tentang, dan Galeri SHALL tampil seperti kertas yang miring dan sedikit terangkat mengikuti kursor, tanpa kursor kaca pembesar dan tanpa gerak pada gerak minimal, dan SHALL terangkat mendekat ke tengah layar saat diklik, sementara halaman di belakangnya menggelap.
 
 #### Scenario: Membuka dan menutup
 - **WHEN** pengunjung mengklik foto, atau menekan Enter saat foto itu terfokus

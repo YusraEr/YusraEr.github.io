@@ -25,7 +25,7 @@ export function Tentang({ bahasa: b }: { bahasa: Bahasa }) {
     <Halaman bahasa={b} jalur="/about/">
       <div className="tentang">
         <div><JudulBertitik>{NAMA}</JudulBertitik><p className="pembuka">{t.pembuka}</p></div>
-        <figure><Foto src="/images/avatar.webp" alt={t.foto} width={517} height={501} /><figcaption>{t.keterangan}</figcaption></figure>
+        <figure data-miring><Foto src="/images/avatar.webp" alt={t.foto} width={517} height={501} /><figcaption>{t.keterangan}</figcaption></figure>
       </div>
       <div className="riwayat">
         <nav className="garis-waktu" aria-label={t.garisWaktu} data-ikuti style={{ "--tahun": INI - awal } as CSSProperties}>

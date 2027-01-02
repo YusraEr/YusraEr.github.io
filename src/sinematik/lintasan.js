@@ -139,9 +139,9 @@ export const keadaanRuang = buatKeadaan(
 );
 
 // --- Kamar gelap, adegan tersembunyi di Malam: kamera mundur dari surat ke foto yang dijemur
-// tali = tinggi tiap talinya; pusat = tengahnya; muat = lebar yang tersedia; lampu = tempat bola merah menggantung
+// tali = tinggi tiap talinya; pusat = tengahnya; muat = lebar yang tersedia; belok = x tempat talinya berbelok menjauh dari teks; lampu = tempat bola merah menggantung
 export const GELAP = {
-  datar: { kamera: [3, 11, 30], lihat: [3, 9.3, 0], tali: [15.9], pusat: 7.4, muat: 18.2, lampu: [-3.5, 12.9, 12] },
+  datar: { kamera: [3, 11, 30], lihat: [3, 9.3, 0], tali: [15.9], pusat: 7.4, muat: 18.2, belok: -1.9, lampu: [-3.5, 12.9, 12] },
   tegak: { kamera: [3, 10, 32], lihat: [3, 8.2, 0], tali: [19.4, 12.9], pusat: 3, muat: 12, lampu: [2.62, 14.3, 12] },
 };
 

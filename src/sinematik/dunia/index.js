@@ -6,7 +6,7 @@ import { ao } from 'three/examples/jsm/tsl/display/GTAONode.js';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { GELAP, NAMA, halus, sudutPandang } from '../lintasan.js';
 import { ambil } from '../unduhan.js';
-import { ADEGAN } from '../urutan.js';
+import { ADEGAN, fokusGelap } from '../urutan.js';
 import * as data from '../adegan/data.js';
 import * as desain from '../adegan/desain.js';
 import * as nama from '../adegan/nama.js';
@@ -14,6 +14,7 @@ import * as ruang from '../adegan/ruang.js';
 import * as sebar from '../adegan/sebar.js';
 import { ASET, HURUF, LAPIS_LUP, TANGAN, aturMutu, bahan, buatAlat, kuningan, permukaan, ubin } from './alat.js';
 import { buatBola } from './bola.js';
+import { buatFokus } from './fokus.js';
 import { SKALA, buatLup } from './lup.js';
 import { buatMatahari } from './matahari.js';
 import { V, jepit, pegas } from './pegas.js';
@@ -23,8 +24,8 @@ const MODUL = { nama, data, desain, sebar, ruang }, RAD = Math.PI / 180;
 const geser = ([x, y, z], dz) => [x, y, z + dz];
 const letakMeja = (bagian) => ADEGAN.find((a) => a.nama === { nama: 'meja' }[bagian] || a.nama === bagian)?.z ?? 0;
 
-/** tegak: layar potret. foto: isi kamar gelap, lihat adegan/gelap.js. awal: nama adegan yang dibuka lebih dulu. saatMuat(0..1): kemajuan sampai semua adegan siap. Melempar galat bila GPU tidak bisa dipakai. */
-export async function buatDunia(kanvas, { tegak, awal = ADEGAN[0].nama, saatMuat, saatGagal, saatPantul, foto = [] }) {
+/** tegak: layar potret. foto: isi kamar gelap, lihat adegan/gelap.js. aturan: pilihan pengunjung, lihat pengaturan.js; boleh berubah kapan saja. awal: nama adegan yang dibuka lebih dulu. saatMuat(0..1): kemajuan sampai semua adegan siap. Melempar galat bila GPU tidak bisa dipakai. */
+export async function buatDunia(kanvas, { tegak, awal = ADEGAN[0].nama, saatMuat, saatGagal, saatPantul, foto = [], aturan }) {
   const ringan = matchMedia('(pointer: coarse)').matches, ukuranPeta = ringan ? 1024 : 2048;
   aturMutu(ringan ? 0.6 : 1);
   const perender = new THREE.WebGPURenderer({ canvas: kanvas, antialias: true, powerPreference: 'high-performance' });
@@ -48,14 +49,14 @@ export async function buatDunia(kanvas, { tegak, awal = ADEGAN[0].nama, saatMuat
   saatMuat?.(0.5);
 
   // celah di antara benda sedikit digelapkan; kaca pembesar, yang menulis alfa 0, dikecualikan. Ponsel tidak memakainya.
-  const jalur = new THREE.RenderPipeline(perender), lintas = pass(tempat.meja, kam), warna = lintas.getTextureNode('output'); let celah;
-  if (ringan) jalur.outputNode = warna;
-  else {
+  const lintas = pass(tempat.meja, kam), warna = lintas.getTextureNode('output'); let celah, tajam = warna;
+  if (!ringan) {
     celah = ao(lintas.getTextureNode('depth'), null, kam); celah.resolutionScale = 0.5; celah.thickness.value = 0.5; celah.scale.value = 1;
-    jalur.outputNode = vec4(warna.rgb.mul(mix(1, celah.getTextureNode().r, warna.a)), 1);
+    tajam = vec4(warna.rgb.mul(mix(1, celah.getTextureNode().r, warna.a)), 1);
   }
   /** Kedua tempat bergantian memakai satu bidang gambar, karena di layar rapat satu bidang saja sudah ratusan MB. */
-  function lukis(n) { lintas.scene = tempat[n]; if (celah) celah.radius.value = n === 'meja' ? 0.5 : 2.2; jalur.render(); }
+  const fokus = buatFokus(perender, lintas, tajam, kam, aturan);
+  function lukis(n, p) { lintas.scene = tempat[n]; if (celah) celah.radius.value = n === 'meja' ? 0.5 : 2.2; if (p) fokus.lukis(tempat[n], p, ukuran[2]); else fokus.hangatkan(tempat[n]); }
   await lintas.compileAsync(perender);
   /** Menyusun shader benda di GPU sebelum terlihat, supaya gerakan tidak tersendat saat pertama kali muncul. */
   async function siapkanShader(benda, n) {
@@ -84,7 +85,7 @@ export async function buatDunia(kanvas, { tegak, awal = ADEGAN[0].nama, saatMuat
   const ada = (a) => !!a.perlu?.every((n) => bagian[n]);
 
   // --- keadaan
-  let kini = diminta, waktu = 0, lamaWaktu = 0, lama = 0, detik = 0, rasio = 1, ukuran = [0, 0, 0], geserKam = [0, 0, 0], k, jauh = 10, pegang = null, disorot = false, padam = false, gelap = 0; // gelap: 0 sampai 1, seberapa jauh masuk kamar gelap
+  let kini = diminta, waktu = 0, lamaWaktu = 0, lama = 0, detik = 0, rasio = 1, ukuran = [0, 0, 0], geserKam = [0, 0, 0], k, jauh = 10, pegang = null, disorot = false, digerakkan = false, padam = false, gelap = 0; // gelap: 0 sampai 1, seberapa jauh masuk kamar gelap
   const kursor = { ada: false, x: 0, y: 0 }, intip = V(), lajuIntip = V(), tujuIntip = V(), lihat = V(), asal = V(), depan = V(), kanan = V(), atas = V(), ATAS = V(0, 1, 0);
   const di = (y) => { const d = V(kursor.x * 2 - 1, 1 - kursor.y * 2, 0.5).unproject(kam).sub(kam.position).normalize(); return d.multiplyScalar((y - kam.position.y) / d.y).add(kam.position); };
   /** Kemajuan adegan n dilihat dari tempat sekarang: 0 sebelum, 1 sesudah. */
@@ -109,7 +110,7 @@ export async function buatDunia(kanvas, { tegak, awal = ADEGAN[0].nama, saatMuat
   function langkah(dt, pindah, hidup) {
     gelap = jepit(gelap + (padam && kini.nama === 'malam' ? dt : -dt) / 2.4, 0, 1); if (kini.nama !== 'malam') gelap = 0;
     // kamera mengikuti kursor; di layar sentuh ia bergeser pelan sendiri
-    if (kursor.ada) tujuIntip.set(kursor.x * 2 - 1, 1 - kursor.y * 2, 0); else tujuIntip.set(0.55 * Math.sin(detik * 0.42), 0.45 * Math.sin(detik * 0.31 + 1), 0);
+    if (!aturan.kursor) tujuIntip.set(0, 0, 0); else if (kursor.ada) tujuIntip.set(kursor.x * 2 - 1, 1 - kursor.y * 2, 0); else tujuIntip.set(0.55 * Math.sin(detik * 0.42), 0.45 * Math.sin(detik * 0.31 + 1), 0);
     pegas(intip, lajuIntip, tujuIntip, 34, 9, dt);
     asal.set(...k.kamera); lihat.set(...k.lihat); jauh = asal.distanceTo(lihat);
     depan.copy(lihat).sub(asal).normalize(); kanan.copy(depan).cross(ATAS).normalize(); atas.copy(kanan).cross(depan);
@@ -117,7 +118,7 @@ export async function buatDunia(kanvas, { tegak, awal = ADEGAN[0].nama, saatMuat
     kam.position.copy(asal).addScaledVector(kanan, intip.x * 0.085 * ikut * hidup).addScaledVector(atas, intip.y * 0.06 * ikut * hidup);
     geserKam = kam.position.clone().sub(asal).toArray(); kam.up.copy(atas); kam.lookAt(lihat); kam.updateMatrixWorld(); // lihat matriksNama
 
-    const titik = (kursor.ada || pegang) && !gelap ? di : null, umum = { gelap, kamera: kam, nama: kini.nama, t: waktu, di: titik, pindah, jauh, detik, mata: kam.position, tinggiLensa: usik[kini.tempat].tinggiLensa };
+    const titik = (kursor.ada || pegang) && !gelap ? di : null, umum = { gelap, tarik: pegang?.apa === 'tali' ? arahKursor() : null, kamera: kam, nama: kini.nama, t: waktu, di: titik, pindah, jauh, detik, mata: kam.position, tinggiLensa: usik[kini.tempat].tinggiLensa };
     lup.langkah(k, { ...umum, pegang: pegang?.apa === 'lup' ? pegang : null, disorot }, dt);
     bola.langkah({ ...umum, di: di, pegang: pegang?.apa === 'bola' }, dt);
     usik[kini.tempat].langkah(titik && !pegang && !disorot ? di : null, dt);
@@ -126,7 +127,7 @@ export async function buatDunia(kanvas, { tegak, awal = ADEGAN[0].nama, saatMuat
 
   /** Ukuran canvas dan potongan gambar: seperti object-fit: cover atas gambar 16:9 (9:16 di layar tegak). b.tinggi dan b.turun hanya dipakai render/diam.mjs. */
   function bingkai(w, h, b) {
-    const r = tegak ? 9 / 16 : 16 / 9, tinggi = b.tinggi ?? Math.max(h, w / r), lebar = tinggi * r, nisbah = Math.min(devicePixelRatio, ringan ? 1.75 : 2) * rasio;
+    const r = tegak ? 9 / 16 : 16 / 9, tinggi = b.tinggi ?? Math.max(h, w / r), lebar = tinggi * r, mutu = aturan.kualitas, nisbah = Math.min(devicePixelRatio, ringan && mutu !== 'tajam' ? 1.75 : 2) * (mutu === 'tajam' ? 1 : mutu === 'hemat' ? 0.7 : rasio);
     if (ukuran[0] !== w || ukuran[1] !== h || ukuran[2] !== nisbah) { ukuran = [w, h, nisbah]; perender.setPixelRatio(nisbah); perender.setSize(w, h, false); }
     const p = { lebar, tinggi, x: (lebar - w) * b.x, y: b.turun ?? (tinggi - h) * b.y, w, h };
     kam.aspect = r; kam.setViewOffset(lebar, tinggi, p.x, p.y, w, h);
@@ -195,7 +196,7 @@ export async function buatDunia(kanvas, { tegak, awal = ADEGAN[0].nama, saatMuat
     },
     ada: (n) => ada(cari(n)),
     /** Ada yang bergerak cepat, jadi perlu digambar di setiap frame. */
-    sibuk: () => !!pegang || lup.bergerak || bola.bergerak || usik[kini.tempat].bergerak || kini.nama === 'malam' || lajuIntip.lengthSq() > 1e-3,
+    sibuk: () => !!pegang || lup.bergerak || bola.bergerak || usik[kini.tempat].bergerak || kini.nama === 'malam' || fokus.berkedip || lajuIntip.lengthSq() > 1e-3,
     /** Pindah ke adegan dan waktunya; false bila bendanya belum selesai dimuat (gambar terakhir ditahan). */
     ke(n, t) {
       const a = cari(n);
@@ -215,12 +216,13 @@ export async function buatDunia(kanvas, { tegak, awal = ADEGAN[0].nama, saatMuat
       bola.mesh.layers.set(bola.mesh.position.y > lup.lup.position.y ? LAPIS_LUP : 0); // bola yang lebih tinggi dari lensa tidak ikut tampak di dalam kacanya
       if (kini.cahaya) { matahari.atur(...kini.cahaya(waktu), detik); matahari.surya.shadow.needsUpdate = true; }
       lup.gambarIsi(perender, adegan, kam, p);
-      lukis(kini.tempat);
+      fokus.atur(padam && kini.nama === 'malam' ? { fokus: () => fokusGelap(...bagian.ruang.gelap.pusat), kedip: kini.kedip } : kini, waktu, { lensa: lup.lup.position, tempat: kini.tempat, tegak, gerak: digerakkan || !!pegang || pindah > 1e-5, tahan: Math.max(b.diam ?? 0, b.sambung ?? 0), dt, p }); digerakkan = false;
+      lukis(kini.tempat, p);
       // perangkat yang tidak kuat mendapat gambar yang lebih kecil, bukan gerakan yang patah
-      if (performance.now() > siap && catat.push(dt) >= 90) { const lambat = catat.filter((x) => x > 0.0225).length; catat.length = 0; if (lambat > 22) rasio = Math.max(0.6, rasio * (lambat > 60 ? 0.75 : 0.87)); } // lebih dari seperempat gambarnya terlambat
+      if (performance.now() > siap && catat.push(dt) >= 90) { const lambat = catat.filter((x) => x > 0.0225).length; catat.length = 0; if (lambat > 22 && aturan.kualitas === 'otomatis') rasio = Math.max(0.6, rasio * (lambat > 60 ? 0.75 : 0.87)); } // lebih dari seperempat gambarnya terlambat
     },
     tunjuk(x, y) {
-      const dx = x - kursor.x, dy = y - kursor.y, baru = !kursor.ada; Object.assign(kursor, { ada: true, x, y });
+      const dx = x - kursor.x, dy = y - kursor.y, baru = !kursor.ada; Object.assign(kursor, { ada: true, x, y }); digerakkan = true;
       if (pegang) return 'pegang';
       const apa = sentuh(); disorot = apa === 'lup';
       if (apa === 'bola' && !baru) bola.senggol(dx, dy, kam.position.distanceTo(bola.p));
@@ -228,18 +230,21 @@ export async function buatDunia(kanvas, { tegak, awal = ADEGAN[0].nama, saatMuat
     },
     pergi() { kursor.ada = false; disorot = false; },
     ambil(x, y, jari) {
-      Object.assign(kursor, { ada: true, x, y });
-      const apa = sentuh(jari ? 0.2 : 0); if (!apa || apa === 'lampu' || apa === 'foto') return apa;
+      Object.assign(kursor, { ada: true, x, y }); digerakkan = true;
+      const apa = sentuh(jari ? 0.2 : 0); if (gelap > 0.8 && apa !== 'lampu' && bagian.ruang.gelap.pegang(arahKursor())) { pegang = { apa: 'tali' }; return 'tali'; }
+      if (!apa || apa === 'lampu' || apa === 'foto') return apa;
       pegang = { apa, beda: V(...k.lensa).add(lup.gerak.titip).sub(di(k.lensa[1])) };
       return apa;
     },
     /** Menyalakan atau mematikan lampu meja. */
-    lampu(nyala) { padam = !nyala; if (padam) pegang = null; bagian.ruang?.lampu(nyala); },
+    lampu(nyala) { padam = !nyala; this.lepas(); bagian.ruang?.lampu(nyala); },
+    /** Efek fokus, lihat fokus.js; fokus.nyala = false mematikannya untuk perbandingan. */
+    fokus,
     /** Kamar gelap: seberapa jauh masuknya, foto yang sedang didekatkan, dan berapa lembar yang sudah selesai muncul. */
-    get gelap() { return { masuk: gelap, dipilih: bagian.ruang?.gelap.dipilih ?? -1, jadi: bagian.ruang?.gelap.jadi ?? 0 }; },
+    get gelap() { return { masuk: gelap, dipilih: bagian.ruang?.gelap.dipilih ?? -1, jadi: bagian.ruang?.gelap.jadi ?? 0, tali: bagian.ruang?.gelap.tali }; },
     /** Mendekatkan foto nomor i, atau yang di layar [x, y]; foto yang sama atau tempat kosong mengembalikannya. */
     pilihFoto(i) { if (!gelap) return; if (Array.isArray(i)) { Object.assign(kursor, { x: i[0], y: i[1] }); i = bagian.ruang.gelap.kena(arahKursor()); } bagian.ruang.gelap.pilih(i); },
-    lepas(jari) { pegang = null; if (jari) this.pergi(); },
+    lepas(jari) { if (pegang?.apa === 'tali') bagian.ruang.gelap.lepas(); pegang = null; if (jari) this.pergi(); },
     hancurkan() { hancur = true; kanvas.removeEventListener('webglcontextlost', saatGagal); perender.onDeviceLost = () => {}; perender.dispose(); },
   };
 }

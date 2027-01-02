@@ -1,3 +1,4 @@
+import { Pengaturan } from "./pengaturan";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import type { Bahasa } from "@/konten/karya";
@@ -29,7 +30,7 @@ export function Navigasi({ bahasa, jalur, dwibahasa = true, kelas = "" }: { baha
       <nav aria-label={bahasa === "id" ? "Utama" : "Main"}>
         {tautan.map(([ke, nama]) => <a key={ke} href={ke} aria-current={ke === a + jalur ? "page" : undefined}>{nama}</a>)}
         <a href={dwibahasa ? awal[lain] + jalur : `${awal[lain]}/`} hrefLang={lain} lang={lain} aria-label={`${lain.toUpperCase()}, ${t.bahasaLain}`}>{lain.toUpperCase()}</a>
-        {beranda && <button type="button" className="suara" aria-pressed="false" aria-label={t.beranda.suara} title={t.beranda.suara} hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z" /><path className="bunyi" d="M15 9.2c1.6 1.6 1.6 4 0 5.6M17.6 6.6c3 3 3 7.8 0 10.8" /><path className="bisu" d="m15.5 9.5 5 5m0-5-5 5" /></svg></button>}
+        {beranda && <Pengaturan bahasa={bahasa} />}
       </nav>
     </header>
   );

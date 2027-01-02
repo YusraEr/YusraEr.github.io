@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
+import { ukuranGambar } from "@/konten/galeri";
 import { type Bahasa, type Karya, type Kategori, semuaKarya } from "@/konten/karya";
 import { NAMA, TEKS } from "@/konten/situs";
 import { Foto } from "./foto";
@@ -23,7 +25,7 @@ function Kartu({ k, bahasa }: { k: Karya; bahasa: Bahasa }) {
   return (
     <li>
       <a href={`${awal[bahasa]}${k.slug}/`}>
-        {k.kategori === "data" ? <span className="cetakan">{g ? <img src={g.src} alt="" loading="lazy" /> : <span className="karcis" aria-hidden="true">{k.judul[bahasa].split(":")[0]}</span>}</span> : <div className="alas"><Poster src={g.src} dalam={g.dalam} alt="" malas /></div>}
+        {k.kategori === "data" ? <span className="cetakan" data-miring>{g ? <img src={g.src} alt="" loading="lazy" /> : <span className="karcis" aria-hidden="true">{k.judul[bahasa].split(":")[0]}</span>}</span> : <div className="alas"><Poster src={g.src} dalam={g.dalam} alt="" malas /></div>}
         <h3>{k.judul[bahasa]}</h3>
       </a>
       <p>{k.ringkasan[bahasa]}</p>
@@ -75,7 +77,7 @@ export function RinciKarya({ bahasa, slug }: { bahasa: Bahasa; slug: string }) {
             <ul>{k.gambar.map((g) => <li key={g.src}><Poster src={g.src} alt={g[bahasa]} dalam={g.dalam} malas klik /></li>)}</ul>
           </section>
         ) : (
-          k.gambar.slice(1).map((g) => <figure key={g.src}><Foto kelas="media" src={g.src} alt={g[bahasa]} loading="lazy" /><figcaption className="kecil">{g[bahasa]}</figcaption></figure>)
+          k.gambar.length > 1 && <div className="deret">{k.gambar.slice(1).map((g) => { const [lebar, tinggi] = ukuranGambar(g.src); return <figure key={g.src} style={{ "--r": lebar / tinggi } as CSSProperties}><Foto kelas="media" src={g.src} alt={g[bahasa]} width={lebar} height={tinggi} loading="lazy" /><figcaption className="kecil">{g[bahasa]}</figcaption></figure>; })}</div>
         )}
       </article>
       <p className="lanjut"><span className="kecil">{t.karyaLain}</span><a href={`${awal[bahasa]}${lanjut.slug}/`}>{lanjut.judul[bahasa]}</a></p>

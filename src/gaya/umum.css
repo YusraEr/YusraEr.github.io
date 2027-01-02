@@ -52,12 +52,13 @@ h1 { font-size: clamp(2.5rem, 1.4rem + 5vw, 6rem); line-height: 1.02; letter-spa
 .data.daftar li { grid-column: span 4 } .data.daftar li:nth-child(5n + 2), .data.daftar li:nth-child(5n + 5) { grid-column: span 7 } .data.daftar li:nth-child(5n + 3), .data.daftar li:nth-child(5n + 4) { grid-column: span 5 } .data.daftar li:nth-child(n + 6) { grid-column: span 4 }
 .data.daftar li:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: clamp(1.5rem, 3vw, 3.5rem); grid-template-rows: auto auto auto 1fr } .data.daftar li:first-child > a { display: contents } .data.daftar li:first-child .cetakan { grid-row: 1 / span 5; margin: 0 } .data.daftar li:first-child > :not(a), .data.daftar li:first-child h3 { grid-column: 2 }
 .data.daftar li:first-child h3 { font-size: clamp(1.8rem, 1rem + 2.4vw, 3.4rem) }
-.cetakan { --p: -.6deg; display: block; margin-bottom: 1.3rem; padding: .7rem; background: #fffaf0; rotate: var(--p); box-shadow: 0 14px 30px #3a1d0a40 } li:nth-child(even) > a .cetakan { --p: .7deg } li:nth-child(3n) > a .cetakan { --p: -1.1deg }
+.cetakan { --p: -.6deg; display: block; margin-bottom: 1.3rem; padding: .7rem; background: #fffaf0; rotate: var(--p); box-shadow: 0 14px 30px #3a1d0a40; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, rotate .35s } li:nth-child(even) > a .cetakan { --p: .7deg } li:nth-child(3n) > a .cetakan { --p: -1.1deg }
+a:is(:hover, :focus-visible) .cetakan { rotate: 0deg; box-shadow: 0 30px 50px #3a1d0a4d }
 .cetakan img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top }
 .karcis { position: relative; display: grid; place-content: center; aspect-ratio: 16 / 10; background: radial-gradient(circle at 50% 0, #ece5d6 .8rem, #0000 .85rem) 74% 0/2rem 100% no-repeat, radial-gradient(circle at 50% 100%, #ece5d6 .8rem, #0000 .85rem) 74% 0/2rem 100% no-repeat, linear-gradient(#fffaf0 50%, #0000 50%) 74% 0/3px 1rem repeat-y, #a5350f; color: #fffaf0; font-size: clamp(1.8rem, 3.4vw, 3.4rem); font-weight: 800; letter-spacing: -.035em; padding-right: 26% }
 .coret { font: 400 1.6rem/1.15 Tangan; color: #a5350f; rotate: -1.5deg; transform-origin: 0 0 }
 .data.daftar h3 a { text-decoration: none }
-.data.daftar + .desain.daftar { margin-top: 0 }
+.data.daftar:not([hidden]) + .desain.daftar { margin-top: 0 }
 /* karya desain diletakkan di alas potong, sama seperti di adegannya */
 .desain.daftar { margin-inline: calc(-1 * var(--tepi)); padding: clamp(2.5rem, 5vw, 5rem) var(--tepi); color: #eef0e2; background: #1d2b2a; --redup: #b9c2b0; --bata: #f2a184;
   background-image: linear-gradient(#d6debe2e 1px, #0000 1px), linear-gradient(90deg, #d6debe2e 1px, #0000 1px), linear-gradient(#d6debe12 1px, #0000 1px), linear-gradient(90deg, #d6debe12 1px, #0000 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px }
@@ -65,7 +66,8 @@ h1 { font-size: clamp(2.5rem, 1.4rem + 5vw, 6rem); line-height: 1.02; letter-spa
 /* sampul tampil utuh menurut bentuk aslinya; alasnya sama tinggi supaya judul sebaris tetap sejajar */
 .desain.daftar .alas { margin-bottom: 1.7rem } .desain.daftar .cetak > img { width: 100%; aspect-ratio: auto 3 / 4 }
 @media (min-width: 640px) { .desain.daftar .alas { aspect-ratio: 7 / 10; display: grid; align-content: end } }
-.desain.daftar .terangkat { --p: -.6deg; --bayang: #000; --pekat: .75; rotate: var(--p); } .desain.daftar li:nth-child(even) .terangkat { --p: .7deg } .desain.daftar li:nth-child(3n) .terangkat { --p: -1.1deg }
+.desain.daftar .terangkat { --p: -.6deg; --bayang: #000; --pekat: .75; rotate: var(--p); transition: --naik .35s cubic-bezier(.2, .8, .2, 1), rotate .35s } .desain.daftar li:nth-child(even) .terangkat { --p: .7deg } .desain.daftar li:nth-child(3n) .terangkat { --p: -1.1deg }
+.desain.daftar a:is(:hover, :focus-visible) .terangkat { --naik: 1; rotate: 0deg }
 
 /* rincian karya dan tulisan */
 .rinci h1 { margin-top: .8rem; font-size: clamp(2.2rem, 1.3rem + 3.8vw, 4.6rem); max-width: 18ch }
@@ -110,23 +112,37 @@ summary { padding-block: .9rem; font-weight: 700; cursor: pointer } details > di
 .lanjut { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--garis) }
 .lanjut a { display: block; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.8rem); margin-top: .3rem }
 
+/* gambar karya sebaris setinggi; --r = lebar banding tinggi */
+.deret { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 3.5rem } .deret figure { flex: var(--r) 1 calc(var(--r) * 15rem); min-width: 0 } .deret .media { width: 100%; margin: 0 0 .7rem } .deret img { width: 100%; max-height: none }
+/* layar lebar: judul di kiri, bacaan di kanan, gambar selebar halaman */
+@media (min-width: 1080px) {
+  .rinci:not(.berkedalaman, .artikel), .rinci.data .isi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: clamp(2rem, 4vw, 4.5rem); align-items: start }
+  .rinci:not(.berkedalaman, .artikel) > * { grid-column: 1 / -1; min-width: 0 } .rinci:not(.berkedalaman, .artikel) > .kecil { justify-self: start }
+  .rinci:not(.berkedalaman, .artikel) > h1 { grid-column: 1; grid-row: 2 / span 4 } .rinci:not(.berkedalaman, .artikel) > :is(.pembuka, dl, .tombol), .rinci.desain:not(.berkedalaman) > .isi { grid-column: 2 } .rinci:not(.berkedalaman, .artikel) > .pembuka { margin-top: 1rem; max-width: 50ch }
+  .rinci.data > .media { width: 100%; margin-top: 3.5rem } .rinci.data > .media img { width: 100%; max-height: none }
+  .rinci.data .isi { max-width: none } .rinci.data .isi > * { grid-column: 2; min-width: 0 } .rinci.data .isi > :is(p, ul, ol) { max-width: 68ch }
+  .rinci.data .isi > h2 { grid-column: 1; grid-row: span 2 } .rinci.data .isi > h2 { margin-top: 4rem } .rinci.data .isi > h2 + * { margin-top: 4.45rem }
+}
+
 /* satu poster yang punya kedalaman, di kanan kepala halaman */
 .kedalaman { position: relative; width: min(100%, 27rem); margin-bottom: 2rem }
 @media (min-width: 900px) { .berkedalaman .kedalaman { float: right; margin: 0 0 3rem clamp(2rem, 6vw, 7rem); width: min(38vw, 31rem) } .berkedalaman .pajangan { clear: both } }
 
-/* cetakan foto yang terangkat dari meja: bayangannya tinggal di meja, kertasnya miring menurut gulir (--mx, --my), atau menurut kursor selama didekatkan (angkat.ts) */
+/* cetakan foto yang terangkat dari meja: bayangannya tinggal di meja, kertasnya miring menurut kursor (--mx, --my dari peka.tsx, atau angkat.ts selama didekatkan) atau gulir, dan naik saat disentuh kursor (--naik) */
+@property --naik { syntax: "<number>"; inherits: true; initial-value: 0 }
 @property --mx { syntax: "<number>"; inherits: true; initial-value: 0 }
 @property --my { syntax: "<number>"; inherits: true; initial-value: 0 }
-.terangkat { position: relative; z-index: 0 }
-.terangkat::before { content: ""; position: absolute; z-index: -1; inset: 1.5% 2% -.5%; background: var(--bayang, #2a1608); opacity: var(--pekat, .5); filter: blur(13px); transform: translate(calc(var(--mx) * 11px), calc(17px + var(--my) * 8px)) }
+.terangkat { position: relative; z-index: 0; transition: --naik .35s cubic-bezier(.2, .8, .2, 1) }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .terangkat:has(.angkat:is(:hover, :focus-visible)) { --naik: 1; z-index: 3 } }
+.terangkat::before { content: ""; position: absolute; z-index: -1; inset: 1.5% 2% -.5%; background: var(--bayang, #2a1608); opacity: calc(var(--pekat, .5) - .12 * var(--naik)); filter: blur(13px); transform: translate(calc(var(--mx) * 11px), calc(17px + var(--my) * 8px + var(--naik) * 12px)) }
 .cetak > canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none } .cetak > canvas[data-siap] { opacity: 1 }
 .angkat { display: block; max-width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit } .angkat[data-diangkat] { opacity: 0 }
-.cetak { position: relative; background: #fdfaf3; box-shadow: 0 0 0 7px #fdfaf3, 0 0 0 8px #3a1d0a1f, 0 3px 6px 7px #3a1d0a30; transform: perspective(1000px) rotateX(calc(var(--my) * 6deg)) rotateY(calc(var(--mx) * -7deg)) }
+.cetak { position: relative; background: #fdfaf3; box-shadow: 0 0 0 7px #fdfaf3, 0 0 0 8px #3a1d0a1f, 0 3px 6px 7px #3a1d0a30; transform: perspective(1000px) rotateX(calc(var(--my) * 6deg)) rotateY(calc(var(--mx) * -7deg)) scale(calc(1 + .025 * var(--naik))) }
 .cetak.angkat { width: 100% } .cetak > img { display: block; width: 100% }
 .diangkat { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; display: grid; place-content: center; justify-items: center; gap: 1.3rem; background: #120803e8; color: #f6ecdc; touch-action: pinch-zoom; cursor: var(--lihat, zoom-out); overflow: hidden } .diangkat:focus { outline: none } .diangkat::backdrop { background: none }
 .diangkat .cetak { transition: --mx .25s ease-out, --my .25s ease-out } .diangkat p { max-width: min(90vw, 44rem); font-size: .95rem; text-align: center; text-wrap: balance }
 .diangkat button { position: fixed; top: .8rem; right: .8rem; width: 2.75rem; height: 2.75rem; border: 0; background: none; color: inherit; font: 400 2rem/1 Grotesk }
-@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .terangkat { animation: miring-gulir linear both; animation-timeline: view() } } }
+@media (hover: none) and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .terangkat { animation: miring-gulir linear both; animation-timeline: view() } } }
 @keyframes miring-gulir { from { --mx: .6; --my: 1 } to { --mx: -.6; --my: -1 } }
 
 /* karya desain */
@@ -222,7 +238,7 @@ summary { padding-block: .9rem; font-weight: 700; cursor: pointer } details > di
 
 /* tentang: garis waktu di kiri mengikuti entri yang sedang dibaca di kanan */
 .tentang { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); gap: 3rem; align-items: center }
-.tentang figure { padding: .9rem .9rem 0; background: #fffaf0; rotate: 2.2deg; box-shadow: 0 18px 38px #3a1d0a59 } .tentang img { width: 100%; aspect-ratio: 1; object-fit: cover } .tentang figcaption { padding: .7rem .3rem .9rem; font: 400 1.45rem/1.15 Tangan; color: #1c2c48 }
+.tentang figure { padding: .9rem .9rem 0; background: #fffaf0; rotate: 2.2deg; box-shadow: 0 18px 38px #3a1d0a59; transition: transform .35s cubic-bezier(.2, .8, .2, 1) } .tentang img { width: 100%; aspect-ratio: 1; object-fit: cover } .tentang figcaption { padding: .7rem .3rem .9rem; font: 400 1.45rem/1.15 Tangan; color: #1c2c48 }
 .riwayat { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 7rem); margin-top: clamp(4rem, 8vw, 7rem) }
 #sertifikat, .keahlian { margin-top: clamp(4rem, 8vw, 7rem) } :is(.riwayat, .keahlian, #sertifikat) h2 { font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem) }
 .garis-waktu { position: sticky; top: 1.5rem; align-self: start; padding: .4rem 0 1rem; background: linear-gradient(90deg, #1b2a4a33 1px, #0000 1px) 0 0/calc(100% / var(--tahun)) 100%; border-right: 1px solid #1b2a4a33 }
@@ -242,7 +258,7 @@ body:has(.jemuran) { background: #1b0705; --kertas: #1b0705; --tinta: #f6e4d8; -
 .baca-hal:has(.jemuran) { background: radial-gradient(70rem 46rem at 78% -6rem, #c2200f8c, #0000), #1b0705 } .baca-hal:has(.jemuran) .sinar { display: none }
 .jemuran { position: relative; margin: 3.5rem calc(-1 * var(--tepi)) 5rem; padding: 0 var(--tepi); display: flex; flex-wrap: wrap; justify-content: center; gap: 4.5rem clamp(1.2rem, 3vw, 3rem) }
 .jemuran li { position: relative; padding-top: 1rem } .jemuran li::before { content: ""; position: absolute; top: 0; left: -50vw; right: -50vw; height: 2px; background: #d8cdb8 }
-.jemuran figure { position: relative; padding: .8rem .8rem .2rem; background: #fbf6ec; color: #2a1610; box-shadow: 0 22px 44px #0009; rotate: -.8deg } .jemuran li:nth-child(even) figure { rotate: 1deg }
+.jemuran figure { position: relative; padding: .8rem .8rem .2rem; background: #fbf6ec; color: #2a1610; box-shadow: 0 22px 44px #0009; rotate: -.8deg; transition: transform .35s cubic-bezier(.2, .8, .2, 1) } .jemuran li:nth-child(even) figure { rotate: 1deg }
 .jemuran figure::before, .jemuran figure::after { content: ""; position: absolute; top: -1.5rem; left: 14%; width: .6rem; height: 2.2rem; background: linear-gradient(90deg, #a87b45, #d9b27c 45%, #a87b45) } .jemuran figure::after { left: auto; right: 14% }
 .jemuran img { display: block; width: auto; height: clamp(17rem, 52vh, 30rem); max-width: 100%; object-fit: cover } .jemuran figcaption { padding: .35rem 0 .3rem; font: 1.3rem/1.3 Tangan, cursive }
 @media (max-width: 760px) {
@@ -254,4 +270,4 @@ body:has(.jemuran) { background: #1b0705; --kertas: #1b0705; --tinta: #f6e4d8; -
   .sebaran { --label: 0rem } .sebaran > div > div > b { padding-top: .8rem } .sebaran p { grid-column: 1 / -1; height: 5.4rem } .sebaran i:nth-child(even) { display: none } .sebaran a span { max-width: 11rem; font-size: .95rem }
   .jemuran img { height: auto }
 }
-@media (prefers-reduced-motion: reduce) { .daftar-isi .titik, .sebaran a, .rak h3 a { transition: none } .sinar::after { animation: none } }
+@media (prefers-reduced-motion: reduce) { .terangkat, .cetakan, .tentang figure, .jemuran figure, .daftar-isi .titik, .sebaran a, .rak h3 a { transition: none } .sinar::after { animation: none } }

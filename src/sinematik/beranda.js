@@ -6,8 +6,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { siapkanKlise } from './klise.js';
 import { BIDANG, NAMA, matriksNama } from './lintasan.js';
 import { siapkanPembuka } from './pembuka.js';
-import { unduhAwal } from './unduhan.js';
+import { siapkanPengaturan } from './pengaturan.js';
 import { bunyi, siapkanSuara } from './suara.js';
+import { unduhAwal } from './unduhan.js';
 import { ADEGAN } from './urutan.js';
 
 const MASUK = 0.32, KELUAR = 0.28;
@@ -45,7 +46,7 @@ export function mulai() {
   const pengamat = new ResizeObserver(tempel);
   pengamat.observe(kertas.parentElement);
 
-  const usai = new AbortController(); siapkanSuara($('.suara'), usai);
+  const usai = new AbortController(); siapkanSuara($('.suara'), usai); const aturan = siapkanPengaturan($('.pengaturan'), usai); $('.roda').hidden = false;
 
   const mm = gsap.matchMedia();
   mm.add({ tenang: '(prefers-reduced-motion: reduce)', gerak: '(prefers-reduced-motion: no-preference)' }, ({ conditions }) => siapkanKlise($('.klise'), conditions));
@@ -95,7 +96,7 @@ export function mulai() {
     const gambarLembar = Promise.all([...lembar.querySelectorAll('img[src]')].map((im) => { im.loading = 'eager'; return im.decode().catch(() => {}); }).concat([...document.querySelectorAll('.klise li')].map((li) => Object.assign(new Image(), { src: li.dataset.src }).decode().catch(() => {}))));
     function muat() {
       unduhAwal();
-      import('./dunia').then(({ buatDunia }) => buatDunia(kanvas, { foto, tegak: conditions.tegak, awal: adeganDi(tl.time())[0], saatMuat: (p) => (p < 1 ? pembuka.maju(p) : Promise.all([gambarLembar, document.fonts.ready]).then(() => pembuka.maju(1))), saatGagal: gagal, saatPantul: (kuat) => bunyi('pantul', kuat) })).then((x) => {
+      import('./dunia').then(({ buatDunia }) => buatDunia(kanvas, { foto, aturan, tegak: conditions.tegak, awal: adeganDi(tl.time())[0], saatMuat: (p) => (p < 1 ? pembuka.maju(p) : Promise.all([gambarLembar, document.fonts.ready]).then(() => pembuka.maju(1))), saatGagal: gagal, saatPantul: (kuat) => bunyi('pantul', kuat) })).then((x) => {
         if (batal.signal.aborted) return x.hancurkan();
         dunia = window.uji.dunia = x;
       }).catch(gagal);
@@ -109,11 +110,13 @@ export function mulai() {
       if ((t > naik + 1 && t < naik + tinggiLembar) || scrollY > tl.scrollTrigger.end + layar) return; // tertutup kertas, atau sudah di buku tamu
       if (++langkah % 2 && !dunia.sibuk() && !tl.scrollTrigger.getTween()?.isActive()) return; // ayunan daun cukup 30 gambar per detik
       bingkai.diam = gsap.utils.clamp(0, 1, (scrollY - tl.scrollTrigger.end) / (0.12 * layar)); // latar buku tamu menyambung gambar ini tanpa pergeseran kamera
+      bingkai.sambung = gsap.utils.clamp(0, 1, (scrollY - tl.scrollTrigger.end) / (0.3 * layar) + 1.1); // efek fokusnya sudah hilang sebelum buku tamu terlihat
       dunia.gambar(detik, panggung.clientWidth, panggung.clientHeight, bingkai);
       if (nama !== 'meja') return;
       waktu = u;
       if (u > 0.25) return;
       tempel();
+      const tutup = Math.min(1, dunia.fokus.nilai.kelopak * 1.8); kertas.style.filter = tutup > 0.01 ? `opacity(${1 - tutup})` : ''; // garis bawah tautannya ikut gelap saat mata berkedip
       lubangi(dunia.tutup);
     }
     gsap.ticker.add(gambar);
@@ -129,20 +132,24 @@ export function mulai() {
       const letak = (e) => { const k = panggung.getBoundingClientRect(); return [(e.clientX - k.left) / k.width, (e.clientY - k.top) / k.height]; };
       const lain = (e) => e.target.closest?.('a, button, .lembar, .aktif');
       const rupa = (apa) => { panggung.dataset.kursor = apa ?? ''; };
-      let dibawa = false;
+      let dibawa = false, awal = null, tergeser = 0; // tergeser: sejauh mana penunjuk bergerak ke samping sejak ditekan
       panggung.addEventListener('pointerdown', (e) => {
         if (!tampil || e.button || lain(e)) return;
+        awal = e.clientX; tergeser = 0;
         const apa = dunia.ambil(...letak(e), e.pointerType !== 'mouse'); if (!apa) return;
         if (apa === 'foto') return; // lihat click di bawah
         if (apa === 'lampu') return aturLampu(!lampu);
+        if (apa === 'tali') bunyi('kertas', 0.35);
         dibawa = apa === 'lup'; if (dibawa) bunyi('angkat');
         // sentuhan tidak ditahan: gulir tegak tetap milik peramban, yang lalu mengirim pointercancel
         if (e.pointerType === 'mouse') { e.preventDefault(); panggung.setPointerCapture(e.pointerId); }
         rupa('pegang');
       }, o);
-      panggung.addEventListener('click', (e) => { if (dunia?.gelap.masuk > 0.8 && !lain(e)) pilihFoto(letak(e)); }, o);
-      window.addEventListener('pointermove', (e) => { if (tampil && (e.pointerType === 'mouse' || e.isPrimary)) { const apa = dunia.tunjuk(...letak(e)); rupa(e.pointerType === 'mouse' && !(apa !== 'pegang' && lain(e)) ? apa : null); } }, { ...o, passive: true });
-      for (const n of ['pointerup', 'pointercancel']) window.addEventListener(n, (e) => { dunia?.lepas(e.pointerType !== 'mouse'); rupa(null); if (dibawa) { dibawa = false; bunyi('taruh'); } }, o);
+      panggung.addEventListener('click', (e) => { if (dunia?.gelap.masuk > 0.8 && !lain(e) && Math.abs(tergeser) < 8) pilihFoto(letak(e)); }, o);
+      window.addEventListener('pointermove', (e) => { if (awal !== null && Math.abs(e.clientX - awal) > Math.abs(tergeser)) tergeser = e.clientX - awal; if (tampil && (e.pointerType === 'mouse' || e.isPrimary)) { const apa = dunia.tunjuk(...letak(e)); rupa(e.pointerType === 'mouse' && !(apa !== 'pegang' && lain(e)) ? apa : null); } }, { ...o, passive: true });
+      for (const n of ['pointerup', 'pointercancel']) window.addEventListener(n, (e) => {
+        const d = dunia?.gelap.dipilih, ke = d - Math.sign(tergeser); if (n === 'pointerup' && awal !== null && d >= 0 && Math.abs(tergeser) > 40 && foto[ke]) pilihFoto(ke); // foto yang sedang dekat digeser ke tetangganya
+        awal = null; dunia?.lepas(e.pointerType !== 'mouse'); rupa(null); if (dibawa) { dibawa = false; bunyi('taruh'); } }, o);
       document.documentElement.addEventListener('pointerleave', () => dunia?.pergi(), o);
     }
 

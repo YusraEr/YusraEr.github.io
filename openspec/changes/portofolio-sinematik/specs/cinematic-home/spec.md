@@ -79,6 +79,47 @@ Pada perangkat dengan WebGL, adegan SHALL bereaksi pada kursor dan bayangan daun
 - **WHEN** pengunjung mengusap tegak di atas kaca pembesar
 - **THEN** halaman tetap bergulir
 
+### Requirement: Fokus mengikuti pusat perhatian
+Adegan beranda yang memiliki pengaturan fokus SHALL menampilkan pusat perhatiannya tajam, dengan tepi yang makin buram dan meredup secara bertahap. Buramnya SHALL halus, tanpa kotak-kotak piksel. Pengaturannya SHALL berada bersama pengaturan adegan dan dapat dimatikan satu per satu. Teks, kartu, tombol, dan menu SHALL tidak ikut buram atau meredup. Pada gerak minimal efek ini SHALL tidak ada.
+
+#### Scenario: Meneliti di meja
+- **WHEN** kaca pembesar bergerak di adegan Meja
+- **THEN** area tajam mengikuti kaca pembesar, dan isi kacanya selalu tajam
+
+#### Scenario: Berkedip
+- **WHEN** pengunjung berada di adegan mana pun
+- **THEN** kelopaknya berkedip setiap beberapa detik tanpa pernah menutup penuh
+
+#### Scenario: Mengantuk di malam hari
+- **WHEN** pengunjung diam beberapa detik di adegan Malam
+- **THEN** kedipnya melambat dan tepinya makin redup
+
+#### Scenario: Terbangun
+- **WHEN** pengunjung menggerakkan kursor, menyentuh, atau menggulir
+- **THEN** area tajam melebar dan kedipnya kembali cepat
+
+#### Scenario: Menyambung ke buku tamu
+- **WHEN** pengunjung menggulir dari Malam ke buku tamu
+- **THEN** efeknya sudah hilang sebelum sambungan gambar meja terlihat
+
+### Requirement: Pengunjung mengatur efeknya
+Navigasi beranda SHALL memiliki ikon pengaturan yang membuka panel berisi kekuatan blur, tepi meredup, mata berkedip, gerak mengikuti kursor, kualitas gambar, dan efek suara. Semua efek gambar SHALL aktif secara bawaan, perubahan SHALL langsung berlaku dan diingat, dan SHALL dapat dikembalikan ke awal. Pada gerak minimal hanya efek suara yang ditawarkan.
+
+#### Scenario: Mematikan kedipan
+- **WHEN** pengunjung mematikan "Mata berkedip"
+- **THEN** kelopak tidak turun lagi, juga setelah halaman dimuat ulang
+
+#### Scenario: Blur nol
+- **WHEN** pengunjung menggeser blur ke 0%
+- **THEN** seluruh adegan digambar di resolusi penuh tanpa blur
+
+### Requirement: Tali foto di kamar gelap dapat ditarik
+Foto yang dijemur di kamar gelap SHALL dapat digeser ke samping dengan tetikus maupun sentuhan, tanpa mengganggu gulir tegak dan tanpa menutupi teks. Foto contoh SHALL ditandai sebagai contoh dan tidak tampil di halaman galeri.
+
+#### Scenario: Melihat foto lain
+- **WHEN** pengunjung menarik tali ke samping
+- **THEN** foto lain masuk ke layar, berayun sesuai kecepatannya, dan berhenti di ujung tali
+
 ### Requirement: Scroll tetap milik pengunjung
 Gerakan SHALL mengikuti scroll bawaan browser. Halaman MUST NOT mengunci, mempercepat, atau membelokkan arah scroll.
 

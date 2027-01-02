@@ -45,7 +45,7 @@ npm run ringankan   # mengubah gambar lama di public/ menjadi WebP dan memperbar
 
 ## Galeri pribadi
 
-Taruh fotonya di `public/images/gallery/` (WebP), lalu tambahkan satu baris di `konten/galeri.json`: nama berkas, sebutan pendek, dan keterangan lengkap dalam dua bahasa. Foto itu langsung tampil di `/gallery/` dan di kamar gelap, adegan tersembunyi yang terbuka saat lampu meja dimatikan di akhir beranda (lima foto pertama).
+Taruh fotonya di `public/images/gallery/` (WebP), lalu tambahkan satu baris di `konten/galeri.json`: nama berkas, sebutan pendek, dan keterangan lengkap dalam dua bahasa. Foto itu langsung tampil di `/gallery/` dan di kamar gelap, adegan tersembunyi yang terbuka saat lampu meja dimatikan di akhir beranda (lima foto pertama). Baris dengan `"contoh": true` adalah pengisi sementara yang hanya tampil di kamar gelap; hapus baris dan berkasnya setelah foto aslinya ada.
 
 ## Menambah tulisan
 
@@ -60,6 +60,8 @@ Semuanya ada di `src/sinematik/`:
 | Yang diubah | Berkas |
 | --- | --- |
 | Urutan dan panjang adegan, atau mematikan satu adegan (hapus barisnya; `meja`, `lembar`, dan satu adegan sesudahnya harus tetap ada) | `urutan.js` |
+| Fokus, blur, dan kedip tiap adegan (`fokus`; hapus untuk mematikannya di adegan itu) | `urutan.js` |
+| Pilihan di panel pengaturan dan nilai bawaannya | `../halaman/pengaturan.tsx`, dibaca `pengaturan.js` |
 | Jalur kamera dan kaca pembesar, warna dan arah cahaya | `lintasan.js` |
 | Benda dan karya di atas meja | `adegan/nama.js`, `data.js`, `desain.js`, `ruang.js` |
 | Titik yang terbang menjadi poster, surat yang jatuh, ngengat | `adegan/sebar.js`, `surat.js`, `ngengat.js` |

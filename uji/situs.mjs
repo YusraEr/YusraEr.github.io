@@ -89,12 +89,13 @@ test('pindah bahasa membuka karya yang sama', async () => {
   assert.equal(await h.locator('html').getAttribute('lang'), 'en');
 });
 
-for (const [nama, pilihan] of Object.entries({ laptop: { viewport: { width: 1280, height: 800 } }, ponsel: { viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true }, 'gerak minimal': { viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' } })) test(`foto (${nama}): diam saat disentuh kursor, mendekat saat diklik, dan kembali lewat Esc, klik, atau tombol tutup`, async () => {
+for (const [nama, pilihan] of Object.entries({ laptop: { viewport: { width: 1280, height: 800 } }, ponsel: { viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true }, 'gerak minimal': { viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' } })) test(`foto (${nama}): terangkat tanpa kaca pembesar saat disentuh kursor, mendekat saat diklik, dan kembali lewat Esc, klik, atau tombol tutup`, async () => {
   const k = await peramban.newContext(pilihan), h = await k.newPage(), galat = []; h.on('pageerror', (e) => galat.push(e.message));
   for (const [url, sel] of [['/work/sirath/', '.pajangan .angkat >> nth=2'], ['/work/sirath/', '.kedalaman .angkat'], ['/work/buangkit/', '.angkat.media >> nth=0'], ['/gallery/', '.angkat >> nth=1'], ['/about/', '.angkat']]) {
     await h.goto(asal + url); const g = h.locator(sel), besar = h.locator('dialog.diangkat'); await g.scrollIntoViewIfNeeded(); await g.locator('img').evaluate((e) => e.decode()); await h.waitForTimeout(150);
-    const rupa = () => g.evaluate((e) => getComputedStyle(e).transform + getComputedStyle(e.closest('li, figure, div')).rotate), semula = await rupa();
-    if (!pilihan.hasTouch) { await g.hover(); await h.waitForTimeout(300); assert.equal(await rupa(), semula, `${url} bergerak saat disentuh kursor`); }
+    const rupa = () => g.evaluate((e) => getComputedStyle(e).transform + getComputedStyle(e.closest('figure') ?? e).transform), semula = await rupa(), kertas = !sel.includes('.media');
+    if (!pilihan.hasTouch && kertas) { await g.hover(); await h.waitForTimeout(500); assert.equal(await rupa() === semula, !!pilihan.reducedMotion, `${url} ${sel}: kertasnya terangkat, kecuali pada gerak minimal`); }
+    assert.equal(await h.locator('.kaca').count(), 0);
     for (const tutup of ['Escape', 'klik', 'tombol']) {
       await g.click(); await besar.waitFor(); await besar.evaluate((e) => Promise.all(e.getAnimations({ subtree: true }).map((x) => x.finished)));
       const a = await g.boundingBox(), b = await besar.locator('.cetak').boundingBox(), { width: w, height: t } = pilihan.viewport;
@@ -383,9 +384,56 @@ test('kamar gelap: lampu padam di Malam membuka foto pribadi, yang baru diunduh 
   await tombol.click(); await nama.first().waitFor({ state: 'visible' });
   await h.waitForFunction((n) => window.uji.dunia.gelap.jadi === n + 1, await nama.count(), { timeout: 20000 });
   assert.equal(foto(), await nama.count()); assert.equal(await h.locator('.isi-kontak').isVisible(), false);
+  // talinya ditarik ke samping: fotonya bergeser, berhenti di ujungnya, dan tarikan itu tidak terhitung sebagai klik
+  const { width: L, height: T } = h.viewportSize();
+  for (let i = 0; i < 4; i++) { await h.mouse.move(L * 0.9, T * 0.3); await h.mouse.down(); await h.mouse.move(L * 0.4, T * 0.3, { steps: 8 }); await h.mouse.up(); await h.waitForTimeout(250); }
+  await h.waitForTimeout(1500); const { tali: [tali], dipilih } = await gelap();
+  assert.ok(tali.batas < -5 && Math.abs(tali.geser - tali.batas) < 0.3, `talinya berhenti di ${tali.geser}, ujungnya ${tali.batas}`); assert.equal(dipilih, -1);
   await nama.nth(1).focus(); await h.keyboard.press('Enter'); assert.equal((await gelap()).dipilih, 1); assert.equal(await nama.nth(1).getAttribute('aria-pressed'), 'true');
   await h.keyboard.press('Escape'); assert.equal((await gelap()).dipilih, -1);
   await tombol.click(); await h.waitForFunction(() => window.uji.dunia.gelap.masuk === 0, null, { timeout: 8000 }); assert.ok(await h.locator('.isi-kontak').isVisible());
+  await k.close();
+});
+
+test('mata berkedip berkala di tiap adegan tanpa menutup penuh, dan berhenti sebelum buku tamu', async () => {
+  const { h, k } = await beranda();
+  await h.goto(`${asal}/#kontak`); await siap(h);
+  const amati = (detik) => h.evaluate((d) => new Promise((r) => { const n = []; const t = setInterval(() => n.push(window.uji.dunia.fokus.nilai.kelopak), 40); setTimeout(() => { clearInterval(t); r({ puncak: Math.max(...n), kali: n.filter((v, i) => v > 0.15 && n[i - 1] <= 0.15).length }); }, d * 1000); }), detik);
+  const malam = await amati(13);
+  assert.ok(malam.kali >= 1 && malam.puncak > 0.45 && malam.puncak < 0.7, JSON.stringify(malam));
+  await h.evaluate(() => scrollTo(0, 0)); await h.waitForTimeout(1500); const meja = await amati(11); assert.ok(meja.kali >= 1 && meja.puncak < 0.7, JSON.stringify(meja));
+  await h.evaluate(() => scrollTo(0, document.querySelector('#buku-tamu').offsetTop)); await h.waitForTimeout(1500); assert.ok((await amati(1)).puncak < 0.01);
+  await k.close();
+});
+
+test('tepi yang buram tetap tergambar di tiap adegan, bukan hitam', async () => {
+  const sharp = createRequire(join(akar, 'package.json'))('sharp');
+  const { h, k } = await beranda();
+  await h.addInitScript(() => { localStorage.pengaturan = JSON.stringify({ blur: 1, kedip: false, redup: false, kualitas: 'hemat' }); });
+  await h.goto(asal); await siap(h);
+  const terang = async () => (await sharp(await h.screenshot()).greyscale().stats()).channels[0].mean;
+  for (const [nama, u] of [['meja', 0.5], ['jatuh', 0.45], ['alih', 0.5], ['desain', 0.4], ['ruang', 0.45], ['malam', 1]]) {
+    await h.evaluate(([n, u]) => { const a = window.uji.adegan.find((x) => x.nama === n); window.uji.keWaktu(a.saat + u * a.panjang); }, [nama, u]); await h.waitForTimeout(1500);
+    const dengan = await terang(); await h.evaluate(() => { window.uji.dunia.fokus.nyala = false; }); await h.waitForTimeout(250);
+    const tanpa = await terang(); await h.evaluate(() => { window.uji.dunia.fokus.nyala = true; });
+    assert.ok(dengan / tanpa > 0.8 && dengan / tanpa < 1.25, `${nama}: ${dengan.toFixed(1)} dengan blur, ${tanpa.toFixed(1)} tanpa`);
+  }
+  await k.close();
+});
+
+test('pengaturan: bawaannya terpakai, perubahannya langsung berlaku, diingat, dan bisa dikembalikan', async () => {
+  const { h, k } = await beranda();
+  await h.goto(`${asal}/#kontak`); await siap(h); await h.waitForTimeout(1200);
+  const blur = () => h.evaluate(() => window.uji.dunia.fokus.nilai.terpakai), roda = h.getByRole('button', { name: 'Pengaturan' }), geser = h.locator('.pengaturan [name=blur]'), kedip = h.locator('.pengaturan [name=kedip]');
+  assert.ok(await blur() > 0.1, 'blur tepi aktif sejak awal'); assert.equal(await kedip.isVisible(), false);
+  await roda.click(); assert.equal(await geser.inputValue(), '25'); assert.equal(await kedip.isChecked(), true);
+  await geser.fill('0'); await kedip.uncheck(); await h.locator('.pengaturan select').selectOption('tajam'); await h.waitForTimeout(400);
+  assert.equal(await blur(), 0);
+  const puncak = await h.evaluate(() => new Promise((r) => { let m = 0; const t = setInterval(() => { m = Math.max(m, window.uji.dunia.fokus.nilai.kelopak); }, 40); setTimeout(() => { clearInterval(t); r(m); }, 9000); }));
+  assert.ok(puncak < 0.01, `kelopak masih turun ${puncak}`);
+  await h.keyboard.press('Escape'); await geser.waitFor({ state: 'hidden', timeout: 2000 });
+  await h.reload(); await siap(h); await roda.click(); assert.equal(await geser.inputValue(), '0'); assert.equal(await kedip.isChecked(), false);
+  await h.locator('.pengaturan [type=reset]').click(); await h.waitForTimeout(1200); assert.ok(await blur() > 0.1); assert.equal(await h.evaluate(() => localStorage.pengaturan), undefined);
   await k.close();
 });
 
@@ -412,20 +460,22 @@ test('suara: diam sampai dinyalakan, tidak mengunduh apa pun, dan pilihannya dii
   await h.addInitScript(() => { window.konteks = 0; window.AudioContext = class extends AudioContext { constructor() { super(); window.konteks++; } }; });
   const unduh = []; h.on('request', (r) => { if (/\.(mp3|ogg|wav|m4a|webm)/.test(r.url())) unduh.push(r.url()); });
   await h.goto(asal);
-  const tombol = h.getByRole('button', { name: 'Efek suara' }), nyala = () => tombol.getAttribute('aria-pressed');
+  const tombol = h.locator('.suara'), nyala = () => tombol.getAttribute('aria-pressed');
   await h.mouse.click(300, 300); assert.equal(await nyala(), 'false'); assert.equal(await h.evaluate(() => window.konteks), 0);
+  const buka = () => h.getByRole('button', { name: 'Pengaturan' }).click(); await buka();
   await tombol.click(); assert.equal(await nyala(), 'true'); assert.equal(await h.evaluate(() => window.konteks), 1);
-  await h.reload(); await tombol.waitFor(); assert.equal(await nyala(), 'true'); assert.deepEqual(unduh, []);
+  await h.reload(); await buka(); assert.equal(await nyala(), 'true'); assert.deepEqual(unduh, []);
   await k.close();
 });
 
-test('kedalaman: poster bergeser menurut gulir, mengikuti kursor saat didekatkan, dan diam pada gerak minimal', async () => {
+test('kedalaman: poster mengikuti kursor, juga saat didekatkan, mengikuti gulir di layar sentuh, dan diam pada gerak minimal', async () => {
   const h = await peramban.newPage({ viewport: { width: 1280, height: 800 } });
   await h.goto(`${asal}/work/sirath/`); await h.waitForSelector('canvas[data-siap]', { state: 'attached' });
   const isi = (sel) => h.locator(sel).first().evaluate((c) => c.toDataURL()), tenang = async (sel) => { let a = await isi(sel); for (;;) { await h.waitForTimeout(250); const b = await isi(sel); if (a === b) return b; a = b; } };
-  const awal = await tenang('.kedalaman canvas'); await h.mouse.move(5, 5); assert.equal(await tenang('.kedalaman canvas'), awal, 'kursor tidak menggerakkan foto di halaman');
-  await h.evaluate(() => scrollBy({ top: 250, behavior: 'instant' })); assert.notEqual(await tenang('.kedalaman canvas'), awal, 'bergeser menurut gulir');
-  await h.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await h.locator('.kedalaman .angkat').click(); await h.waitForSelector('.diangkat canvas[data-siap]', { state: 'attached' });
+  const awal = await tenang('.kedalaman canvas'); await h.mouse.move(5, 5); assert.notEqual(await tenang('.kedalaman canvas'), awal, 'mengikuti kursor');
+  const s = await peramban.newPage({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true }); await s.goto(`${asal}/work/sirath/`); await s.waitForSelector('.kedalaman canvas[data-siap]', { state: 'attached' });
+  const isiS = () => s.locator('.kedalaman canvas').first().evaluate((c) => c.toDataURL()); await s.waitForTimeout(1200); const awalS = await isiS(); await s.evaluate(() => scrollBy({ top: 200, behavior: 'instant' })); await s.waitForTimeout(1000); assert.notEqual(await isiS(), awalS, 'mengikuti gulir di layar sentuh'); await s.close();
+  await h.locator('.kedalaman .angkat').click(); await h.waitForSelector('.diangkat canvas[data-siap]', { state: 'attached' });
   const dekat = await tenang('.diangkat canvas'); await h.mouse.move(1270, 790); assert.notEqual(await tenang('.diangkat canvas'), dekat, 'mengikuti kursor saat didekatkan'); await h.close();
   const t = await peramban.newPage({ reducedMotion: 'reduce' }); await t.goto(`${asal}/work/sirath/`); await t.waitForTimeout(500);
   assert.equal(await t.locator('canvas[data-siap]').count(), 0); await t.close();
@@ -563,14 +613,49 @@ test('kedalaman: pajangan hanya menghidupkan poster yang terlihat, lalu melepas 
   await h.close();
 });
 
-test('foto terangkat: miring menurut gulir, tidak menurut kursor, dan diam pada gerak minimal', async () => {
+test('foto terangkat: miring menurut kursor, atau gulir di layar sentuh, dan diam pada gerak minimal', async () => {
   for (const pilihan of [{ viewport: { width: 1280, height: 800 } }, { viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true }, { viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }]) {
     const k = await peramban.newContext(pilihan), h = await k.newPage(); await h.goto(`${asal}/work/richisam-chicken/`); const f = h.locator('.pajangan .terangkat .cetak').first(); await f.scrollIntoViewIfNeeded(); await h.waitForTimeout(200);
     const miring = () => f.evaluate((e) => { const m = new DOMMatrix(getComputedStyle(e).transform); return Math.hypot(m.m13, m.m23); }), awal = await miring();
-    await h.mouse.move(pilihan.viewport.width - 5, 10); await h.waitForTimeout(300); assert.equal(await miring(), awal, 'kursor tidak memiringkan foto');
-    await h.evaluate(() => scrollBy({ top: 300, behavior: 'instant' })); await h.waitForTimeout(200);
-    if (pilihan.reducedMotion) assert.ok(await miring() < 0.005); else assert.notEqual(await miring(), awal, 'miring menurut gulir');
+    if (pilihan.hasTouch) await h.evaluate(() => scrollBy({ top: 300, behavior: 'instant' })); else await h.mouse.move(pilihan.viewport.width - 5, 10);
+    await h.waitForTimeout(700);
+    if (pilihan.reducedMotion) assert.ok(await miring() < 0.005); else assert.notEqual(await miring(), awal, pilihan.hasTouch ? 'miring menurut gulir' : 'miring menurut kursor');
     assert.ok(await h.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'tidak melebar'); await k.close();
+  }
+});
+
+test('rincian karya data memakai sisi kanan layar: judul di kiri, bacaan dan gambar sampai ke tepi kanan', async () => {
+  const h = await peramban.newPage({ viewport: { width: 1440, height: 900 } });
+  for (const s of ['spinex-ysr', 'kas-masjid-tpq', 'ticket', 'stroke-prediction']) {
+    await h.goto(`${asal}/work/${s}/`);
+    const [tengah, judul, isi, kanan, lebar] = await h.evaluate(() => { const k = (q) => document.querySelector(q).getBoundingClientRect(); return [innerWidth / 2, k('.isi > h2').right, k('.isi > h2 + *').left, Math.max(...[...document.querySelectorAll('.rinci > .media, .isi > *, .deret figure')].map((e) => e.getBoundingClientRect().right)), innerWidth]; });
+    assert.ok(judul < isi && isi < tengah && kanan > lebar - 60 && kanan <= lebar, `${s}: ${[judul, isi, kanan]}`);
+  }
+  await h.close();
+});
+
+test('tulisan: daftar isi di kiri, tidak bertumpuk dengan kepala maupun teksnya', async () => {
+  for (const width of [1440, 1080, 390]) {
+    const h = await peramban.newPage({ viewport: { width, height: 900 } });
+    for (const s of ['overfitting-underfitting', 'selenium', 'ml-irl']) {
+      await h.goto(`${asal}/blog/${s}/`);
+      const [kepala, daftar, isi] = await h.evaluate(() => ['.artikel > header', '.artikel .daftar-isi', '.artikel .isi'].map((q) => { const k = document.querySelector(q).getBoundingClientRect(); return { kiri: k.left, kanan: k.right, atas: k.top, bawah: k.bottom }; }));
+      assert.ok(kepala.bawah <= daftar.atas && kepala.bawah <= isi.atas, `${width} ${s}: kepala menimpa isi`);
+      assert.ok(width >= 1080 ? daftar.kanan <= isi.kiri && isi.kanan > width - 60 : daftar.bawah <= isi.atas, `${width} ${s}: ${JSON.stringify([daftar, isi])}`);
+    }
+    await h.close();
+  }
+});
+
+test('papan desain berjarak dari tombol saringan di tiap pilihan', async () => {
+  for (const width of [1440, 390]) {
+    const h = await peramban.newPage({ viewport: { width, height: 900 } });
+    for (const k of ['', '?kategori=data', '?kategori=desain']) {
+      await h.goto(`${asal}/work/${k}`); await h.waitForTimeout(300);
+      const jarak = await h.evaluate(() => [...document.querySelectorAll('.daftar')].find((e) => e.offsetHeight).getBoundingClientRect().top - document.querySelector('.saringan').getBoundingClientRect().bottom);
+      assert.ok(jarak >= 40, `${width} ${k}: ${jarak} piksel`);
+    }
+    await h.close();
   }
 });
 

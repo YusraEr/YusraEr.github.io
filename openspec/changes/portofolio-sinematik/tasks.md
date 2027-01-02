@@ -81,6 +81,15 @@
 - [x] 4b.18 Ubah semua gambar menjadi WebP lewat skrip, dan tambah karya proposal Wahdah Inspirasi Zakat (permintaan Yusra 2027-01-03)
 - [x] 4b.13 Layar pembuka baru terbuka setelah semuanya benar-benar siap: benda, shader, huruf, dan gambar di lembar kertas, lalu beberapa gambar pertama sudah lancar (permintaan Yusra 2027-01-03); verifikasi di jaringan lambat dan di Zen. Selesai 2027-01-03: menunggu benda, shader, huruf, gambar, antrean GPU, dan beberapa gambar yang sudah lancar
 - [ ] 4b.14 Perbaiki kembali dari tautan luar di Zen/Firefox yang melompat ke adegan kedua, dan peringatan galat Next.js di sana; verifikasi dengan uji otomatis di Zen. 2027-01-03: lompatannya tidak pernah bisa dimunculkan di Zen berprofil kosong; penjagaan fokus, posisi, dan berkas lama yang hilang sudah dipasang; menunggu dicoba Yusra di Zen miliknya
+- [x] 4b.20 Efek fokus di Malam dan Meja sebagai contoh (permintaan Yusra 2027-01-03): tepi buram halus dan meredup bertahap, tanpa kotak-kotak piksel, kedip rutin tiap beberapa detik di Malam; verifikasi di WebGPU dan WebGL 2, fps dengan dan tanpa efek, lalu tunggu persetujuan Yusra
+- [ ] 4b.21 Setelah 4b.20 disetujui, teruskan ke adegan lain: lompatan bola, Data, titik menjadi poster, Desain, Ruangan, dan kamar gelap; verifikasi pergantiannya menyatu maju dan mundur, serta fps tiap adegan. Kedip kini di semua adegan dan menutup lebih dalam (permintaan Yusra 2027-01-03)
+- [x] 4b.26 Kembalikan reaksi kertas (miring, terangkat) dan kedalaman yang mengikuti kursor pada foto di halaman; yang dicabut hanya kursor kaca pembesar (koreksi Yusra 2027-01-03)
+- [x] 4b.27 Beri jarak antara papan karya desain dan tombol saringan; dijaga uji otomatis
+- [x] 4b.28 Rincian karya memakai dua kolom di layar lebar (judul di kiri, bacaan di kanan) dan gambar selebar halaman, supaya sisi kanan tidak kosong (permintaan Yusra 2027-01-03); dijaga uji otomatis
+- [x] 4b.22 Yusra menyetujui hasil akhir efek fokus sebelum diterbitkan ke main
+- [x] 4b.25 Ikon pengaturan di navigasi beranda: kekuatan blur, tepi meredup, kedip, ikuti kursor, kualitas gambar, suara; semuanya aktif bawaan kecuali suara (permintaan Yusra 2027-01-03)
+- [x] 4b.24 Kamar gelap: tambah foto contoh dan tali yang bisa ditarik ke samping (permintaan Yusra 2027-01-03); verifikasi dengan tetikus dan sentuhan
+- [x] 4b.23 Unduh berkas 3D dan gambar karya serentak, masing-masing sekali, supaya layar pembuka lebih cepat terbuka
 
 ## 5. Karya dan halaman baca
 
@@ -98,6 +107,7 @@
 - [x] 6.1 Jalankan uji URL lama terhadap hasil pembangunan; verifikasi tidak ada yang 404
 - [ ] 6.2 Ukur unduhan pertama, fps, dan kestabilan tata letak di Chrome, Safari, dan Firefox; verifikasi batas pada spec terpenuhi. Chrome dan WebKit sudah diperiksa; Firefox belum, karena peramban ujinya tidak bisa dijalankan di laptop ini
 - [ ] 6.3 Tinjau bersama Yusra di laptop dan ponsel asli; verifikasi ada persetujuan tertulis
+- [ ] 6.4 Pasang Google Analytics sebagai langkah terakhir (permintaan Yusra 2027-01-03); verifikasi kunjungan tercatat di laporan waktu nyata, tidak memperlambat layar pembuka, dan pengunjung diberi tahu. Menunggu Measurement ID dari Yusra
 
 ## Workflow follow-up
 

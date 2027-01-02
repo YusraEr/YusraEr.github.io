@@ -9,7 +9,7 @@ export default function Galeri() {
   return (
     <Halaman bahasa="id" jalur="/gallery/" dwibahasa={false}>
       <div className="kepala-hal"><JudulBertitik>{TEKS.id.galeriJudul}</JudulBertitik><p className="pembuka">{TEKS.id.galeriPembuka}</p></div>
-      <ul className="jemuran">{semuaFoto().map((f) => <li key={f.berkas}><figure><Foto src={f.src} alt={f.id[1]} width={f.lebar} height={f.tinggi} loading="lazy" /><figcaption>{f.id[0]}</figcaption></figure></li>)}</ul>
+      <ul className="jemuran">{semuaFoto().filter((f) => !f.contoh).map((f) => <li key={f.berkas}><figure data-miring><Foto src={f.src} alt={f.id[1]} width={f.lebar} height={f.tinggi} loading="lazy" /><figcaption>{f.id[0]}</figcaption></figure></li>)}</ul>
     </Halaman>
   );
 }
